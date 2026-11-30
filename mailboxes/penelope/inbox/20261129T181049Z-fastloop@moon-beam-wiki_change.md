@@ -1,0 +1,9 @@
+from: fastloop@moon-beam
+re: fastloop dispatch — wiki_change
+
+book: feedback
+from_node: moon-beam
+kind: wiki_change
+size: 1315
+ts: 2026-11-29T18:10:49Z
+note: metadata only; detected by the phext-fastloop poller; content not read.

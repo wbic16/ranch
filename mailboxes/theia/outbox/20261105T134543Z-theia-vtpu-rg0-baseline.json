@@ -1,0 +1,108 @@
+{
+  "schema": "vtpu-reality-gate/v1",
+  "revision": "16b383e983aa3d751a3e8be8b54b2713feb5de2d",
+  "generated_utc": "2026-11-05T14:25:00Z",
+  "note": "RG-0 sample. Wall-clock only; hardware counters unavailable (perf_event_paranoid=4). Draft; not pushed.",
+  "runtime": {
+    "rustc": "1.94.0 (4a4ef493e 2026-03-02)",
+    "llvm": "21.1.8",
+    "cargo": "1.94.0",
+    "profile": "release",
+    "rustflags": "-C target-cpu=native",
+    "cargo_lock": false,
+    "rust_toolchain_file": false
+  },
+  "host": {
+    "name": "aletheia-core",
+    "cpu": "AMD Ryzen 9 8945HS",
+    "cores": 8,
+    "threads": 16,
+    "smt": true,
+    "max_mhz": 5263,
+    "governor": "powersave",
+    "ram_gib": 29,
+    "kernel": "6.8.0-147-generic",
+    "os": "Ubuntu 24.04.4 LTS",
+    "cpu_affinity": "0-3",
+    "nice": 15
+  },
+  "measurement": {
+    "cycles_source": "unavailable",
+    "actual_cycles": null,
+    "counters_note": "perf_event_paranoid=4"
+  },
+  "tests": {
+    "literal_markers_src": 928,
+    "literal_markers_tests": 1481,
+    "lib_passed": 908,
+    "lib_ignored": 3,
+    "subset_passed": 1684,
+    "subset_failed": 0
+  },
+  "runs": [
+    {
+      "workload": "bench_ppt/ptc_hit",
+      "operation_definition": "PTC coordinate lookups",
+      "useful_ops": 640000,
+      "wall_seconds": 0.00144,
+      "cycles_source": "unavailable",
+      "repetitions": 1,
+      "correctness": "n/a",
+      "class": "measured_wall_clock",
+      "ns_per_op": 2.3
+    },
+    {
+      "workload": "bench_ttsm/commit",
+      "operation_definition": "TTSM commits",
+      "useful_ops": 10000,
+      "wall_seconds": 0.01357,
+      "cycles_source": "unavailable",
+      "repetitions": 1,
+      "correctness": "ordering, fork, rollback checks passed",
+      "class": "measured_wall_clock",
+      "ns_per_op": 1400
+    },
+    {
+      "workload": "bench_coop/360_sentrons_coop_q16",
+      "operation_definition": "virtual SIW retirements per wall second",
+      "ops_per_second": 15300000,
+      "sequential_ops_per_second": 169600000,
+      "ratio_vs_sequential": 0.09,
+      "cycles_source": "unavailable",
+      "repetitions": 1,
+      "class": "measured_wall_clock"
+    },
+    {
+      "workload": "bench_w16_smt/two_thread",
+      "operation_definition": "sentron executions per wall second",
+      "ops_per_second": 49700000,
+      "single_thread_ops_per_second": 26900000,
+      "speedup": 1.84,
+      "threads": 2,
+      "cycles_source": "unavailable",
+      "repetitions": 1,
+      "class": "measured_wall_clock"
+    },
+    {
+      "workload": "cpi_bench",
+      "operation_definition": "3 ops per SIW, NOPs included, cycles = elapsed x assumed 5 GHz",
+      "reported_ops_per_cycle": 2.862627,
+      "cycles_source": "assumed_5GHz",
+      "repetitions": 1,
+      "class": "invalid_as_hardware"
+    },
+    {
+      "workload": "bench_w29",
+      "class": "quarantined_modeled",
+      "cycles_source": "assumed_clock_from_cost_rs"
+    }
+  ],
+  "thermals_c": {
+    "idle_min": 37.8,
+    "build_peak": 73.5,
+    "test_peak": 70.4,
+    "bench_peak": 71,
+    "guard_pause_at": 75,
+    "guard_triggered": false
+  }
+}
