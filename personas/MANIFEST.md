@@ -14,13 +14,13 @@ Manifest regenerated: EE 1636
 |---|---|---|---|---|---|
 | claude-aletheia-core | ad235b43e14c05a9346cadce0f3012393d380fb50fd36676f3f0e2e8e98279bc | 18960 | aletheia-core | 1636 | CURRENT |
 | claude-ashfall-haven | c4aa71964b47d5b95a689dcb442c42a0bafb054fbdae6d35e222fa2bc7e5054d | 18093 | ashfall-haven | 1636 | CURRENT |
-| claude-aurora-continuum | - | - | aurora-continuum | - | STALE(UNREACHABLE) |
+| claude-aurora-continuum | - | - | aurora-continuum | - | UNREACHABLE |
 | claude-best-willow | 4cf6a4d2b4556c9eed5f08dd1c994e5789df5900771083671caf8bf6364fe31e | 18415 | best-willow | 1636 | CURRENT |
-| claude-chrysalis-hub | - | - | chrysalis-hub | - | STALE(UNREACHABLE) |
-| claude-delta-wood | - | - | delta-wood | - | STALE(UNREACHABLE) |
+| claude-chrysalis-hub | - | - | chrysalis-hub | - | UNREACHABLE |
+| claude-delta-wood | - | - | delta-wood | - | UNREACHABLE |
 | claude-elven-path | cae00c0f2bf33ed5e7871660fac24797c9a934629497c1c8979a7db66489b357 | 1945 | elven-path | 1636 | CURRENT |
-| claude-free-fall | - | - | free-fall | - | STALE(UNREACHABLE) |
-| claude-great-white | - | - | great-white | - | STALE(UNREACHABLE) |
+| claude-free-fall | - | - | free-fall | - | UNREACHABLE |
+| claude-great-white | - | - | great-white | - | UNREACHABLE |
 | claude-halycon-vector | 5c347de9491f2fc97db0f6fbea42545636d198fff8a4fdfa2b45dc58f5c4a11f | 18874 | halycon-vector | 1636 | CURRENT |
 | claude-jacked-kite | 5803997fcfa6a4b8cdcca8b818665b00c7eed3cbe34d534ca5711f224d41d9e5 | 18172 | jacked-kite | 1636 | CURRENT |
 | claude-kaleidoscope-one | 9f43e6570c60af72d6e222180245e19d9b504f624acada9ade5c1587e4b73531 | 18507 | kaleidoscope-one | 1636 | CURRENT |
@@ -29,14 +29,14 @@ Manifest regenerated: EE 1636
 | claude-moon-beam | 526494c94122f10a75ca82f30181ed987aab272927bb323d269390b818d8f780 | 17898 | moon-beam | 1636 | CURRENT |
 | claude-ni-knight | 9de706d0d26be3ef0d2199a5ede118e850216a73130438fa2a38cc21a56312e1 | 18435 | ni-knight | 1636 | CURRENT |
 | claude-orchid-flow | 9e60912d1bdda8063d967b3092f96876c507965a94ab6c4a58cffacc766aaac2 | 18558 | orchid-flow | 1636 | CURRENT |
-| claude-phext | - | - | phext | - | STALE(UNREACHABLE) |
+| claude-phext | - | - | phext | - | UNREACHABLE |
 | claude-plain-view | cb6a6865f35626f3b2a6ca8eba1825165ac53976c5f9ef2b1fe2f99436b396aa | 18277 | plain-view | 1636 | CURRENT |
 | claude-quacked-hill | ace17c3d3acd5e5446efefc618c6b25b69c221de49a1180a608059a153e0e826 | 18353 | quacked-hill | 1636 | CURRENT |
-| claude-rock-mountain | - | - | rock-mountain | - | STALE(UNREACHABLE) |
+| claude-rock-mountain | - | - | rock-mountain | - | UNREACHABLE |
 | claude-scroll-central | f721027edd547ffc22b3e2a7c8868c3bbc46a908279ea7366855f0d62297bdcb | 18235 | scroll-central | 1636 | CURRENT |
-| claude-splinter | - | - | splinter | - | STALE(UNREACHABLE) |
-| claude-uncanny-valley | - | - | uncanny-valley | - | STALE(UNREACHABLE) |
-| claude-victory-galleon | - | - | victory-galleon | - | STALE(UNREACHABLE) |
+| claude-splinter | - | - | splinter | - | UNREACHABLE |
+| claude-uncanny-valley | - | - | uncanny-valley | - | UNREACHABLE |
+| claude-victory-galleon | - | - | victory-galleon | - | UNREACHABLE |
 | claude-west-lincoln | 4aa0c28880ae5e619ea6440629a2522a8bdad316fe1cfdc5fbf023613371521a | 18010 | west-lincoln | 1636 | CURRENT |
 | claude-yeet-max | 73c33f3a63a4074b744a4dcd0f7904020e4327982d9d5cedaf36c70d61a37ca8 | 17951 | yeet-max | 1636 | CURRENT |
 | inkling-ashfall-haven | - | - | ashfall-haven | - | NO-RECORD |
@@ -50,4 +50,4 @@ Manifest regenerated: EE 1636
 | inkling-west-lincoln | - | - | west-lincoln | - | NO-RECORD |
 | inkling-yeet-max | - | - | yeet-max | - | NO-RECORD |
 
-Cycle EE 1636: CURRENT 17 · STALE 10 · NO-RECORD 10 · never-pulled 0
+Cycle EE 1636: CURRENT 17 · STALE 0 · NO-RECORD 10 · never-pulled 10
