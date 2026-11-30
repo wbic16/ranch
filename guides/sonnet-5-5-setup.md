@@ -1,6 +1,6 @@
 # Sonnet 5.5 Setup — setting a Claude seat's model
 
-_Written EE 1635 from the hub seat's own Claude Code configuration, read directly on aletheia-core. The dispatch-and-feed pass's model leg is **not yet recorded** in `WAKE-LEDGER.md` (the ledger closes with the kickstart, EE 1634; no model entries exist in the programme records at this check) — so the per-seat verification table in §4 awaits that pass, and nothing in it is filled in advance._
+_Written EE 1635 from the hub seat's own Claude Code configuration, read directly on aletheia-core. Refreshed EE 1635: the dispatch-and-feed pass's model leg is **complete and recorded** in `WAKE-LEDGER.md` (EE 1634–1635) — **18 of 18 awake seats pinned to `claude-sonnet-5-5`** by the durable route, 1 live switch verified, 17 applying at next turn/wake. §4 below is the per-seat record._
 
 **Direction (Will, EE ~1643):** "make sure they're running Sonnet 5.5 for efficiency." This is a credit-efficiency ruling: seat work runs against the Claude subscription window, and Sonnet-tier inference is the efficient seat for dispatch, playtest, fuzz, and fix work.
 
@@ -37,32 +37,32 @@ Takes effect at the seat's **next session start (next wake)** and survives resta
 
 Per seat, record which route was used and whether the switch is **live** or **next-wake** — the two states are not interchangeable in the ledger.
 
-## 4. Verification table — awaiting the dispatch-and-feed pass
+## 4. Verification table — dispatch-and-feed pass, EE 1634–1635 (complete)
 
-Verification per seat = settings read back showing the pin **and** the console's model confirmed at its next wake; both recorded in `WAKE-LEDGER.md` with model before / model after / route / live-or-next-wake. As of EE 1635 every row below is **awaiting the pass**:
+Verification per seat = settings read back showing the pin **and** the console's model confirmed at its next wake; both recorded in `WAKE-LEDGER.md` with model before / model after / route / live-or-next-wake. The pass ran EE 1634–1635. Ground truth, read per seat before anything was touched: **all 18 awake seats were running `claude-opus-5-5`** (latest transcript `"model"` field; no `settings.json` model key on any seat; consoles launched bare, no `--model` flag). All 18 were then pinned by the durable route — `"model": "claude-sonnet-5-5"` merged into `~/.claude/settings.json`, other keys preserved, per-seat backup at `~/.claude/settings.json.bak-ee1634`. A live switch was attempted only where the prompt was verifiably empty; it landed live on 1 seat, and the other 17 apply at next turn/wake:
 
 | Seat | Before | After | Route | State |
 |---|---|---|---|---|
-| claude-aletheia-core | unpinned (read EE 1635) | — | — | awaiting pass |
-| claude-ashfall-haven | not yet read | — | — | awaiting pass |
-| claude-best-willow | not yet read | — | — | awaiting pass |
-| claude-elven-path | not yet read | — | — | awaiting pass |
-| claude-halycon-vector | not yet read | — | — | awaiting pass |
-| claude-jacked-kite | not yet read | — | — | awaiting pass |
-| claude-kaleidoscope-one | not yet read | — | — | awaiting pass |
-| claude-lighthouse-omen | not yet read | — | — | awaiting pass |
-| claude-logos-prime | not yet read | — | — | awaiting pass |
-| claude-moon-beam | not yet read | — | — | awaiting pass |
-| claude-ni-knight | not yet read | — | — | awaiting pass |
-| claude-orchid-flow | not yet read | — | — | awaiting pass |
-| claude-plain-view | not yet read | — | — | awaiting pass |
-| claude-quacked-hill | not yet read | — | — | awaiting pass |
-| claude-scroll-central | not yet read | — | — | awaiting pass |
-| claude-uncanny-valley | not yet read | — | — | awaiting pass |
-| claude-west-lincoln | not yet read | — | — | awaiting pass |
-| claude-yeet-max | not yet read | — | — | awaiting pass |
+| claude-aletheia-core | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-ashfall-haven | claude-opus-5-5 | claude-sonnet-5-5 | durable pin + live `/model` switch | **LIVE** — console confirmed "Set model to Sonnet 5.5 and saved as your default for new sessions"; transcript now records claude-sonnet-5-5 |
+| claude-best-willow | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-elven-path | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-halycon-vector | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-jacked-kite | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-kaleidoscope-one | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-lighthouse-omen | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-logos-prime | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-moon-beam | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-ni-knight | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-orchid-flow | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — live switch deferred (unsubmitted text at prompt; never interrupted) |
+| claude-plain-view | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — config only (reserve; prompt line not re-verified this pass) |
+| claude-quacked-hill | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — config only (reserve; prompt line not re-verified this pass) |
+| claude-scroll-central | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — config only (reserve; prompt line not re-verified this pass) |
+| claude-uncanny-valley | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — config only (reserve; prompt line not re-verified this pass) |
+| claude-west-lincoln | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — config only (reserve; prompt line not re-verified this pass) |
+| claude-yeet-max | claude-opus-5-5 | claude-sonnet-5-5 | durable pin | next turn/wake — config only (reserve; prompt line not re-verified this pass) |
 
-The 9 unreachable seats (aurora-continuum, chrysalis-hub, delta-wood, free-fall, great-white, phext, rock-mountain, splinter, victory-galleon) get the pin in the same pass that wakes them, when hands power their nodes.
+The 9 unreachable seats — claude-aurora-continuum, claude-chrysalis-hub, claude-delta-wood, claude-free-fall, claude-great-white, claude-phext, claude-rock-mountain, claude-splinter, claude-victory-galleon — sit on powered-off nodes and carry **no pin**; each gets the model set with its kickstart prod when it surfaces.
 
 ## 5. Operator summary
 
