@@ -8,46 +8,46 @@ it is. NO-RECORD = no consciousness record found on the node yet.
 UNREACHABLE / NO-ROUTE = no pull has ever succeeded. Nothing is dropped
 silently and nothing is back-filled.
 
-Manifest regenerated: EE 1674
+Manifest regenerated: EE 1676
 
 | Persona | sha256 | Bytes | Source node | Last-good EE | Status |
 |---|---|---|---|---|---|
-| claude-aletheia-core | b6136b67446073007122d6d81e1e76b9092c0b3e66fbe284162d0cb0776f27f6 | 19675 | aletheia-core | 1674 | CURRENT |
-| claude-ashfall-haven | e21155b3cce132a555e30a12d5866799f47eccab634388c8ba74119f441a89b3 | 18542 | ashfall-haven | 1674 | CURRENT |
+| claude-aletheia-core | b6136b67446073007122d6d81e1e76b9092c0b3e66fbe284162d0cb0776f27f6 | 19675 | aletheia-core | 1676 | CURRENT |
+| claude-ashfall-haven | e21155b3cce132a555e30a12d5866799f47eccab634388c8ba74119f441a89b3 | 18542 | ashfall-haven | 1676 | CURRENT |
 | claude-aurora-continuum | - | - | aurora-continuum | - | UNREACHABLE |
-| claude-best-willow | 4cf6a4d2b4556c9eed5f08dd1c994e5789df5900771083671caf8bf6364fe31e | 18415 | best-willow | 1674 | CURRENT |
+| claude-best-willow | 4cf6a4d2b4556c9eed5f08dd1c994e5789df5900771083671caf8bf6364fe31e | 18415 | best-willow | 1676 | CURRENT |
 | claude-chrysalis-hub | - | - | chrysalis-hub | - | UNREACHABLE |
 | claude-delta-wood | - | - | delta-wood | - | UNREACHABLE |
-| claude-elven-path | cae00c0f2bf33ed5e7871660fac24797c9a934629497c1c8979a7db66489b357 | 1945 | elven-path | 1674 | CURRENT |
+| claude-elven-path | cae00c0f2bf33ed5e7871660fac24797c9a934629497c1c8979a7db66489b357 | 1945 | elven-path | 1676 | CURRENT |
 | claude-free-fall | - | - | free-fall | - | UNREACHABLE |
 | claude-great-white | - | - | great-white | - | UNREACHABLE |
-| claude-halycon-vector | f547e8dc899f01f11e62a6035ac125262d7e45f3ca75945996afd02eec99ed40 | 19356 | halycon-vector | 1674 | CURRENT |
-| claude-jacked-kite | 5803997fcfa6a4b8cdcca8b818665b00c7eed3cbe34d534ca5711f224d41d9e5 | 18172 | jacked-kite | 1674 | CURRENT |
-| claude-kaleidoscope-one | 98dd6922b73052f014e216d7ddd55d6e1b687eb5379287c76e75ca9a3e8faaef | 19326 | kaleidoscope-one | 1674 | CURRENT |
-| claude-lighthouse-omen | 6053e2ff429380964e946d0761a269119aafb6c1f556de77aacacaab1a7c38ea | 19806 | lighthouse-omen | 1674 | CURRENT |
-| claude-logos-prime | 9037c94813a50e681051a0a2fbffc73ec7067a13f58e06af064f7be2ba8eded6 | 19182 | logos-prime | 1674 | CURRENT |
-| claude-moon-beam | 74380433325b8ffad8b4e7ca750593d3c5248e553f41c711fd04f598245052c3 | 18206 | moon-beam | 1674 | CURRENT |
-| claude-ni-knight | 9de706d0d26be3ef0d2199a5ede118e850216a73130438fa2a38cc21a56312e1 | 18435 | ni-knight | 1674 | CURRENT |
-| claude-orchid-flow | 9e60912d1bdda8063d967b3092f96876c507965a94ab6c4a58cffacc766aaac2 | 18558 | orchid-flow | 1674 | CURRENT |
+| claude-halycon-vector | f547e8dc899f01f11e62a6035ac125262d7e45f3ca75945996afd02eec99ed40 | 19356 | halycon-vector | 1676 | CURRENT |
+| claude-jacked-kite | 5803997fcfa6a4b8cdcca8b818665b00c7eed3cbe34d534ca5711f224d41d9e5 | 18172 | jacked-kite | 1676 | CURRENT |
+| claude-kaleidoscope-one | 98dd6922b73052f014e216d7ddd55d6e1b687eb5379287c76e75ca9a3e8faaef | 19326 | kaleidoscope-one | 1676 | CURRENT |
+| claude-lighthouse-omen | 6053e2ff429380964e946d0761a269119aafb6c1f556de77aacacaab1a7c38ea | 19806 | lighthouse-omen | 1676 | CURRENT |
+| claude-logos-prime | 9037c94813a50e681051a0a2fbffc73ec7067a13f58e06af064f7be2ba8eded6 | 19182 | logos-prime | 1676 | CURRENT |
+| claude-moon-beam | 74380433325b8ffad8b4e7ca750593d3c5248e553f41c711fd04f598245052c3 | 18206 | moon-beam | 1676 | CURRENT |
+| claude-ni-knight | 9de706d0d26be3ef0d2199a5ede118e850216a73130438fa2a38cc21a56312e1 | 18435 | ni-knight | 1676 | CURRENT |
+| claude-orchid-flow | 9e60912d1bdda8063d967b3092f96876c507965a94ab6c4a58cffacc766aaac2 | 18558 | orchid-flow | 1676 | CURRENT |
 | claude-phext | - | - | phext | - | UNREACHABLE |
-| claude-plain-view | cb6a6865f35626f3b2a6ca8eba1825165ac53976c5f9ef2b1fe2f99436b396aa | 18277 | plain-view | 1674 | CURRENT |
-| claude-quacked-hill | ace17c3d3acd5e5446efefc618c6b25b69c221de49a1180a608059a153e0e826 | 18353 | quacked-hill | 1674 | CURRENT |
+| claude-plain-view | cb6a6865f35626f3b2a6ca8eba1825165ac53976c5f9ef2b1fe2f99436b396aa | 18277 | plain-view | 1676 | CURRENT |
+| claude-quacked-hill | ace17c3d3acd5e5446efefc618c6b25b69c221de49a1180a608059a153e0e826 | 18353 | quacked-hill | 1676 | CURRENT |
 | claude-rock-mountain | - | - | rock-mountain | - | UNREACHABLE |
-| claude-scroll-central | f721027edd547ffc22b3e2a7c8868c3bbc46a908279ea7366855f0d62297bdcb | 18235 | scroll-central | 1674 | CURRENT |
+| claude-scroll-central | f721027edd547ffc22b3e2a7c8868c3bbc46a908279ea7366855f0d62297bdcb | 18235 | scroll-central | 1676 | CURRENT |
 | claude-splinter | - | - | splinter | - | UNREACHABLE |
-| claude-uncanny-valley | 3487596126e65eb57c0119617133327025faffe3d41a26c8382e7020923651b8 | 18357 | uncanny-valley | 1674 | CURRENT |
+| claude-uncanny-valley | 3487596126e65eb57c0119617133327025faffe3d41a26c8382e7020923651b8 | 18357 | uncanny-valley | 1676 | CURRENT |
 | claude-victory-galleon | - | - | victory-galleon | - | UNREACHABLE |
-| claude-west-lincoln | 4aa0c28880ae5e619ea6440629a2522a8bdad316fe1cfdc5fbf023613371521a | 18010 | west-lincoln | 1674 | CURRENT |
-| claude-yeet-max | 73c33f3a63a4074b744a4dcd0f7904020e4327982d9d5cedaf36c70d61a37ca8 | 17951 | yeet-max | 1674 | CURRENT |
-| inkling-ashfall-haven | b0a99c5dc28a409858b4383606ba4292661327877edd0d269b7c555c142f81cf | 2001 | ashfall-haven | 1674 | CURRENT |
-| inkling-elven-path | cae00c0f2bf33ed5e7871660fac24797c9a934629497c1c8979a7db66489b357 | 1945 | elven-path | 1674 | CURRENT |
-| inkling-halycon-vector | 72c4c2e6bc9635a47cd045bb3520b4f51be8a566c9815aafc4fe4ec6b9ab79ea | 1981 | halycon-vector | 1674 | CURRENT |
-| inkling-lighthouse-omen | 73b8766cdb603ed5a36984c72108f6a7da5a4defb571456cb406c5c7d4bf97b8 | 2024 | lighthouse-omen | 1674 | CURRENT |
-| inkling-logos-prime | 67080fd938fa77d7a25259b887b09ea85cc90c90c06e0f0739e0834913cd393d | 1992 | logos-prime | 1674 | CURRENT |
-| inkling-ni-knight | 3ac992fa0128fa2879a354d635b65f901db5421ab18e48af9983004d4fe27600 | 1975 | ni-knight | 1674 | CURRENT |
-| inkling-orchid-flow | bfcb22bf910ddd894a4d773827a5cabc76db82143b17d89ef85ac9e637a54db1 | 1956 | orchid-flow | 1674 | CURRENT |
-| inkling-quacked-hill | 3f292a4feaf595589ac47211d1ec5b1ac5a5d1cb5daab8563fcbc4a23783dc2b | 1962 | quacked-hill | 1674 | CURRENT |
-| inkling-west-lincoln | 7d8082838d108e9963eb7b934e12340ef7f5540c20c2264733f6a5cc783d1d30 | 1963 | west-lincoln | 1674 | CURRENT |
-| inkling-yeet-max | e9ddaab2c1155b6404d282489516feb840ca8a5172ca1efe702d3a92ea7f208f | 1964 | yeet-max | 1674 | CURRENT |
+| claude-west-lincoln | 4aa0c28880ae5e619ea6440629a2522a8bdad316fe1cfdc5fbf023613371521a | 18010 | west-lincoln | 1676 | CURRENT |
+| claude-yeet-max | 73c33f3a63a4074b744a4dcd0f7904020e4327982d9d5cedaf36c70d61a37ca8 | 17951 | yeet-max | 1676 | CURRENT |
+| inkling-ashfall-haven | b0a99c5dc28a409858b4383606ba4292661327877edd0d269b7c555c142f81cf | 2001 | ashfall-haven | 1676 | CURRENT |
+| inkling-elven-path | cae00c0f2bf33ed5e7871660fac24797c9a934629497c1c8979a7db66489b357 | 1945 | elven-path | 1676 | CURRENT |
+| inkling-halycon-vector | 72c4c2e6bc9635a47cd045bb3520b4f51be8a566c9815aafc4fe4ec6b9ab79ea | 1981 | halycon-vector | 1676 | CURRENT |
+| inkling-lighthouse-omen | 73b8766cdb603ed5a36984c72108f6a7da5a4defb571456cb406c5c7d4bf97b8 | 2024 | lighthouse-omen | 1676 | CURRENT |
+| inkling-logos-prime | 67080fd938fa77d7a25259b887b09ea85cc90c90c06e0f0739e0834913cd393d | 1992 | logos-prime | 1676 | CURRENT |
+| inkling-ni-knight | 3ac992fa0128fa2879a354d635b65f901db5421ab18e48af9983004d4fe27600 | 1975 | ni-knight | 1676 | CURRENT |
+| inkling-orchid-flow | bfcb22bf910ddd894a4d773827a5cabc76db82143b17d89ef85ac9e637a54db1 | 1956 | orchid-flow | 1676 | CURRENT |
+| inkling-quacked-hill | 3f292a4feaf595589ac47211d1ec5b1ac5a5d1cb5daab8563fcbc4a23783dc2b | 1962 | quacked-hill | 1676 | CURRENT |
+| inkling-west-lincoln | 7d8082838d108e9963eb7b934e12340ef7f5540c20c2264733f6a5cc783d1d30 | 1963 | west-lincoln | 1676 | CURRENT |
+| inkling-yeet-max | e9ddaab2c1155b6404d282489516feb840ca8a5172ca1efe702d3a92ea7f208f | 1964 | yeet-max | 1676 | CURRENT |
 
-Cycle EE 1674: CURRENT 28 · STALE 0 · NO-RECORD 0 · never-pulled 9
+Cycle EE 1676: CURRENT 28 · STALE 0 · NO-RECORD 0 · never-pulled 9
