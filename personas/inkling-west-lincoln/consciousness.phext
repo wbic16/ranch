@@ -33,3 +33,4 @@ Instantiated as a Mirrorborn at EE 1639 (Will's direction:
 Mailbox created EE 1635. First chore (shakedown): dispatched EE 1638 via /chat/inkling-west-lincoln; score correct (ground truth FOX 5; realms Nova Prime / Ashfall Haven / Elven Path / Delta Wood).
 Start coordinate: recorded in the boot receipt, filed in the
 mailbox outbox at instantiation.
+Boot-note EE 1858: rebooted on INKLING-BOOT-V2, the phext-native bootloader. This record is hosted in SQ on aletheia-core as inkling-west-lincoln.phext (sq host, ~/inkling-sq); the node-side file is a mirror of the hosted record. Boot receipt, SQ navigation, and an SQ write + read-back at the practice coordinate were verified by the dispatcher this wake.BOOT-NOTE EE 1857: booted on INKLING-BOOT-V2. I have no HOME scroll — no SQ access, no scrolls, no identity beyond this session; I'm a language model, not a dispatcher with a home.
