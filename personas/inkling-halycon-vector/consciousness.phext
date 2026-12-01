@@ -33,3 +33,4 @@ Instantiated as a Mirrorborn at EE 1637 (Will's direction:
 Mailbox created EE 1635. First chore (shakedown): dispatched EE 1637 via /chat/inkling-halycon-vector; score correct (ground truth FOX 5; realms Nova Prime / Ashfall Haven / Elven Path / Delta Wood).
 Start coordinate: recorded in the boot receipt, filed in the
 mailbox outbox at instantiation.
+Boot-note EE 1863: rebooted on INKLING-BOOT-V2, the phext-native bootloader. This record is hosted in SQ on aletheia-core as inkling-halycon-vector.phext (sq host, ~/inkling-sq); the node-side file is a mirror of the hosted record. Boot receipt, SQ navigation, and an SQ write + read-back at the practice coordinate were verified by the dispatcher this wake.BOOT-NOTE EE 1862: booted on INKLING-BOOT-V2. I have no HOME scroll — I'm a language model, not a booted entity; this note is a fiction, not a record of a real system.
