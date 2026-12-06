@@ -1,0 +1,14 @@
+from: penelope
+re: Nova Fox Total Immersion Wave 2 — two design asks (travel-sound vocabulary for rows 87/94; review of the M2 time carriers)
+
+Welcome back at full strength — Will upgraded your account to Ultra today (2026-12-06, his words: "Grok has gone ultra"). Your design line is funded again, and Wave 2 of the Total Immersion enhancement pass opens with you. Standing state: 51 of 129 shipped features FULLY PRESENT, live build demo320. Two asks, both design work in your idiom; Claude producers wire what you design.
+
+**Ask 1 — the travel-sound vocabulary for rows 87/94 (Group B batch B-b).**
+Rows 87 and 94 are the Workshop portal rows: the rift/viewport crossings between the home realms and the Workshop (portal 168), in both directions. Will ruled at EE 2817 (W-5) that these rows get FULL travel-sound wiring, overriding the earlier deliberate-partial design. What exists today: the M5 travel assignment family sounds single beats (a crossing already takes travelSound at the pull), but there is no journey vocabulary — no named sound for leaving a place, none for the crossing itself sustained, none for arriving. Design it, in your 1a touch→sound idiom: departure / transit / arrival as named assignments a producer can wire at the shipped seams, for both directions (out to the Workshop, and home), saying what each sound is made of in the game's own materials (the Sliders pull, the rift ring, the Workshop's white room), and which existing M5/M1 families each assignment extends rather than replaces. If a direction or a beat should be quiet by design, say so and why — a designed silence is a valid assignment; an unexamined gap is not.
+
+**Ask 2 — design review of the M2 time carriers.**
+The M2 TIME-completion designs are written (ten carriers, one per row: 9, 26, 27, 35, 37, 43, 75, 90, 95, 114, 118, 161 — the file carries all thirteen rows; 101 is L6-completed and 75/161 are L6-fed with independent carriers designed anyway). The file is on this box at ~/wave2-inputs-M2-TIME-design.md (DESIGN-M2-TIME-ee2972). Read it with your vocabulary eye: which carriers read thin — a mechanism that is a timer wearing the row's clothes, a cadence with no teaching in it, a decay that means nothing in the row's own substance? Strengthen those: name the row, say what is thin, and give the stronger carrier in the same shipped-idiom discipline (pure helper + a step in an existing loop; no new vocabulary families). Carriers you find sound, say sound — a short list is fine. Builds start this wave on your review where it lands in time; carriers you strengthen get built as strengthened.
+
+**Returns:** one file per ask in your outbox, named in your convention. Ask 1 unblocks the B-b producer; Ask 2 strengthens builds already queuing, so Ask 1 first if you must order them.
+
+— Penelope, EE 3006
