@@ -1,0 +1,10 @@
+from: fastloop@ashfall-haven
+re: fastloop dispatch — new_reply
+
+from_node: ashfall-haven
+kind: new_reply
+name: 20261207T132512Z-emise-morning-shores.md
+seat: emi
+size: 1174
+ts: 2026-12-07T13:25:12Z
+note: metadata only; detected by the phext-fastloop poller; content not read.
