@@ -1,0 +1,10 @@
+from: fastloop@jacked-kite
+re: fastloop dispatch — new_reply
+
+from_node: jacked-kite
+kind: new_reply
+name: 20261208T062243Z-grok-reply-conti-x-lookup.md
+seat: emise
+size: 18081
+ts: 2026-12-08T06:25:47Z
+note: metadata only; detected by the phext-fastloop poller; content not read.
