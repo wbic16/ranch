@@ -1,0 +1,1207 @@
+diff -ruN a/builds/demo369/_built_module3.mjs b/builds/demo369/_built_module3.mjs
+--- a/builds/demo369/_built_module3.mjs	2026-12-12 10:42:19.941547008 -0600
++++ b/builds/demo369/_built_module3.mjs	2026-12-12 10:42:19.949547385 -0600
+@@ -78167,6 +78167,116 @@
+   return 1 - t / ROW62_FLASH_MS;
+ }
+ // ROW62ALL6-END
++
++// ROW95DB-BEGIN
++// ---------- ROW 95 (producer delta, from Grok Bot, Grok/xAI lane):
++// Death-band mechanism fix -- the four missing legs To, Sm, Ta, Ti.
++// Census (EE 3080, PACKET-5): Si stands (the EE 1998 spatial gates in
++// stepFightEvents decide whether a lunge/spit lands). The EE 4012
++// strict re-score narrowed the missing list to To, Sm, Ta, Ti, with
++// So credited narrowly (recoveryBreath/recoveryReady on a player path).
++//   Ti -- the heart. Will's EE 3285 ruling on this row: "Make the
++//   countdown readable -- a visible recovery window." The reader
++//   shipped at EE 3420/3423 (recoveryTicksFor, the pale recovery row
++//   under the monster's HP bar) reads the WIDE lunge's recovery
++//   window (_recoveryUntilTick = nextActionTick) and never the band
++//   ticks: deathBandTicks (world.js DEATH_BAND_TICKS 6, set by
++//   deathBandNote when a lunge/spit/shadow-spit WILL land, counted
++//   down on the fight clock) had only the monstersNear diag reader.
++//   Now the band ticks are read on the same player surface: while
++//   deathBandHolds(m.deathBandTicks), the monster's HP-bar sprite
++//   carries the death-band row -- DEATH_BAND_TICKS segments, filled
++//   for the band ticks remaining, draining one per fight-clock tick
++//   and gone when the band releases at 0. The shipped recovery row
++//   is untouched; when both windows stand the band row is drawn
++//   under the recovery row (the canvas grows by one row).
++//   To -- M4_ROWS[95] records seam null ("no death-band crossing
++//   event located") and is NOT forced (the Row 7 / Row 37 / Row 104
++//   precedent: a seam-locked row takes a record of its own in the
++//   shipped impact vocabulary). The death-band event as the view can
++//   see it is the band's (re)arming: deathBandTicks rising to
++//   DEATH_BAND_TICKS. row95BandTouch sounds ONE impact there --
++//   the striking kind's OWN material through materialForKind, the
++//   A2 hitTaken envelope (the band is armed by a strike that will
++//   land on the fox), force DERIVED 0.5 -- once per arming, never
++//   per frame, counted in sfx.stats.r95TouchRows.
++//   Sm -- at the same event the band row wears the striking kind's
++//   OWN GROK-1B class through scentClassFor (the Row 59/125
++//   derivation: the thing itself names its scent), hex from
++//   SCENT_CLASSES itself, state-marked classes refused (S-DANGER is
++//   a state overlay, never returned here), no hand hex, no new row.
++//   Colour must not lie: the band row is the kind's own class
++//   colour, never a borrowed or invented one.
++//   Ta -- the stance. The EE 3420 stance ease is a partial undo of
++//   the borrowed threat-stance pose with no GROK-1C assignment. Now
++//   the stance's shape while the band holds resolves through the M6
++//   resolver itself: shapeRecipe("monster:"+kind) -> family BEAST,
++//   the kind's own monster-<kind> primitive and silhouette key (the
++//   Row 59/125 precedent), verb FILL (GROK-1C's measure verb), its
++//   twelfths keyed to the band's own quantity -- the band ticks
++//   remaining of DEATH_BAND_TICKS (6 -> 12, 3 -> 6, 1 -> 2). The
++//   frame is DRAWN: the band row's filled segments are the FILL
++//   measure, and the frame (family, verb, primitive, silhouette
++//   key, twelfths, fill) is recorded on the bar sprite's userData
++//   (dataset-equivalent surface record) and exposed by the
++//   deathBand95 play hook.
++// Pure (no DOM, no THREE, no clock of its own). No damage, gate,
++// interval or stance number moves: deathBandTicks is read, never
++// written; world.js is untouched.
++const ROW95_DEATHBAND = { row: 95, legs: "To+Sm+Ta+Ti",
++  site: "the death-band event: world.js deathBandNote arms m.deathBandTicks = DEATH_BAND_TICKS when a lunge/spit/shadow-spit will land; syncMonsterMeshes reads m.deathBandTicks per frame and, on the band's (re)arming edge (row95BandEdge), fires row95BandTouch (To); syncHpBarSprite reads m.deathBandTicks (Ti) and drawHpBarSprite draws the death-band row on the monster HP-bar sprite -- segments filled for the ticks remaining, wearing the kind's own class hex (Sm), the filled share the BEAST FILL frame's measure (Ta)" };
++const ROW95_TOUCH = { row: 95, action: "A2", force: 0.5,
++  why: "DERIVED: M4_ROWS[95] records seam null and stands unforced; the material is the striking kind's own through materialForKind; A2 hitTaken is the envelope of a strike taken by the fox, which is what arms the band; force 0.5, the M4b contact default" };
++function row95BandTicksFor(m) {
++  if (!m) return 0;
++  const t = Math.floor(Number(m.deathBandTicks) || 0);
++  return t > 0 ? t : 0;
++}
++function row95BandSegmentsFor(ticks, total) {
++  const n = Math.max(1, Math.floor(Number(total) || DEATH_BAND_TICKS));
++  const r = Math.max(0, Math.min(n, Math.floor(Number(ticks) || 0)));
++  return Array.from({ length: n }, (_, i) => i < r);
++}
++function row95BandEdge(prevTicks, ticks) {
++  return (Number(ticks) || 0) > 0 && (Number(ticks) || 0) > (Number(prevTicks) || 0);
++}
++function row95BandScentClass(kind) {
++  const cls = typeof kind === "string" ? scentClassFor(kind) : null;
++  return cls && Object.prototype.hasOwnProperty.call(SCENT_CLASSES, cls) && !SCENT_CLASSES[cls].state ? cls : null;
++}
++function row95BandHex(kind) {
++  const cls = row95BandScentClass(kind);
++  return cls ? SCENT_CLASSES[cls].hex : null;
++}
++function row95BandShapeFrame(input) {
++  const st = input && typeof input === "object" ? input : null;
++  if (!st) return null;
++  const kind = typeof st.kind === "string" ? st.kind : null;
++  if (!kind) return null;
++  const ticks = Math.floor(Number(st.ticks) || 0);
++  if (!(ticks > 0)) return null;
++  const total = DEATH_BAND_TICKS;
++  const remaining = Math.min(total, ticks);
++  const cls = row95BandScentClass(kind);
++  if (!cls) return null;
++  const rec = shapeRecipe("monster:" + kind);
++  if (!rec || !rec.silhouetteKey) return null;
++  const stance = st.stance && typeof st.stance === "object" ? st.stance : null;
++  const filledSegments = Math.min(12, Math.max(1, Math.round(remaining / total * 12)));
++  return { verb: "FILL", family: rec.family, primitive: rec.primitive, silhouetteKey: rec.silhouetteKey,
++    appendages: rec.appendages.slice(),
++    scentClass: cls, hex: row95BandHex(kind),
++    fill: filledSegments / 12, segments: 12, filledSegments,
++    ticks: remaining, total, stanceActive: !!(stance && stance.active === true), kind };
++}
++function row95TouchResolve(kind) {
++  if (typeof kind !== "string" || !kind) return null;
++  const material = materialForKind(kind);
++  const recipe = impactRecipe(material, ROW95_TOUCH.action, ROW95_TOUCH.force, {});
++  if (!recipe) return null;
++  return { row: String(ROW95_TOUCH.row), material, action: ROW95_TOUCH.action, force: ROW95_TOUCH.force, kind, recipe };
++}
++// ROW95DB-END
+ let xsGrainAt = 0, xsGrainRealm = null, xsGrainOffs = null, xsGrainKey = "", xsGrainGust = false;
+ const xsGrainW = grainScentWeights();
+ function stepGrains(now) {
+@@ -83072,6 +83182,63 @@
+ }
+ // ROW58-RUNTIME-END
+ 
++// ROW95DB-RUNTIME-BEGIN
++// ROW 95 (producer delta, from Grok Bot, Grok/xAI lane): the
++// death band's touch, scent, shape and readable countdown.
++// row95StepDeathBand(m) runs per frame from syncMonsterMeshes,
++// beside the shipped ROW-95 recovery read, typeof-guarded (the
++// extraction rigs run syncMonsterMeshes with stub scopes). It
++// reads m.deathBandTicks and, on the band's (re)arming edge
++// (row95BandEdge: the ticks rose), sounds row95BandTouch once.
++// row95BandTouch plays the resolved impact through the shipped
++// sfx.impactSound and counts it in sfx.stats.r95TouchRows.
++// The drawing is the HP-bar sprite's: syncHpBarSprite reads
++// row95BandTicksFor(m), resolves row95BandShapeFrame and hands
++// the frame to drawHpBarSprite, which draws the death-band row.
++// The frame stands on rec.deathBand95 and sprite.userData.
++const ROW95DB_SEAMS = {};
++const row95BandPrevTicks = new Map(); // monster id -> band ticks last frame
++var row95DeathBandLast; // the latest band frame drawn on any bar
++function row95BandTouch(kind) {
++  const a = row95TouchResolve(kind);
++  if (!a) return null;
++  ROW95DB_SEAMS[95] = (ROW95DB_SEAMS[95] || 0) + 1;
++  if (typeof sfx === "undefined" || !sfx || typeof sfx.impactSound !== "function") return null;
++  const r = sfx.impactSound(a.material, a.action, a.force, {});
++  if (r && sfx.stats && sfx.ctx && !sfx.muted) {
++    sfx.stats.r95TouchRows = sfx.stats.r95TouchRows || {};
++    sfx.stats.r95TouchRows[a.row] = (sfx.stats.r95TouchRows[a.row] || 0) + 1;
++  }
++  return r;
++}
++function row95StepDeathBand(m) {
++  if (!m) return false;
++  const ticks = row95BandTicksFor(m);
++  const prev = row95BandPrevTicks.get(m.id) || 0;
++  row95BandPrevTicks.set(m.id, ticks);
++  if (!row95BandEdge(prev, ticks)) return false;
++  row95BandTouch(m.kind);
++  return true;
++}
++function row95BandCss(frame) {
++  return frame && typeof frame.hex === "number" ? "#" + frame.hex.toString(16).padStart(6, "0") : null;
++}
++// Draws the death-band row: DEATH_BAND_TICKS segments, filled
++// for the ticks remaining, in the kind's own class colour.
++function row95DrawBandRow(ctx, W, y, frame) {
++  const total = frame.total;
++  const segs = row95BandSegmentsFor(frame.ticks, total);
++  const css = row95BandCss(frame) || MONSTER_HP_BAR.fillColor;
++  const w = W / total;
++  for (let i = 0; i < total; i++) {
++    ctx.fillStyle = segs[i] ? css : RECOVERY_SEGMENT_EMPTY;
++    ctx.fillRect(i * w + 1, y, Math.max(1, w - 2), 12);
++  }
++  ctx.strokeStyle = "rgba(255,255,255,0.85)";
++  ctx.lineWidth = 2;
++  ctx.strokeRect(1, y, W - 2, 12);
++}
++// ROW95DB-RUNTIME-END
+ // ROW57-RUNTIME-BEGIN
+ // ROW 57 (EE 4010): the frame the bar currently wears, per
+ // monster id -- read off the bar's own record (hpBarSprites),
+@@ -83083,7 +83250,12 @@
+ // ROW57-RUNTIME-END
+ 
+ function drawHpBarSprite(rec, bar, recTicks = 0, recTotal = 0, tintCss57 = null) {
++  const bandFrame95 = rec.bandFrame95In || null; // ROW95DB: the death-band frame, handed in on the bar record (the shipped signature stands)
+   const { ctx, canvas } = rec;
++  // ROW95DB: size the canvas BEFORE any drawing (resizing clears it):
++  // 50 only while both the recovery window and the death band stand.
++  const wantH95 = bandFrame95 && bandFrame95.ticks > 0 && recTicks > 0 ? 50 : 36;
++  if (canvas.height !== wantH95) canvas.height = wantH95;
+   const W = canvas.width, H = canvas.height;
+   ctx.clearRect(0, 0, W, H);
+   // ROW57 (EE 4010): the fill wears the fighting kind's own GROK-1B class tint (Sm) when a frame resolved; the shipped cyan is the fallback for an unclassed kind only.
+@@ -83126,6 +83298,32 @@
+     }
+     ctx.strokeRect(1, 20, W - 2, 12);
+   }
++  // ROW95DB (producer delta): while the death band holds
++  // (deathBandTicks > 0), the bar carries the death-band row --
++  // the band's own countdown, readable (Will, EE 3285). With no
++  // recovery window it takes the recovery row's place under the
++  // compact HP row; with both windows standing the canvas grows
++  // by one row and the band row is drawn beneath the recovery
++  // row. With no band the drawing above is exactly the shipped
++  // bar (canvas back to 36).
++  if (bandFrame95 && bandFrame95.ticks > 0) {
++    if (recTicks > 0) {
++      row95DrawBandRow(ctx, W, 36, bandFrame95);
++    } else {
++      ctx.clearRect(0, 0, W, canvas.height);
++      ctx.fillStyle = MONSTER_HP_BAR.emptyColor;
++      ctx.fillRect(0, 2, W, 14);
++      ctx.fillStyle = tintCss57 || MONSTER_HP_BAR.fillColor; // ROW95DB: the same Row 57 tint rule
++      for (let i = 0; i < bar.maxHp; i++) {
++        if (!bar.segments[i]) continue;
++        ctx.fillRect(i * segW + 1, 3, Math.max(1, segW - 2), 12);
++      }
++      ctx.strokeStyle = "rgba(255,255,255,0.85)";
++      ctx.lineWidth = 2;
++      ctx.strokeRect(1, 3, W - 2, 12);
++      row95DrawBandRow(ctx, W, 20, bandFrame95);
++    }
++  }
+   rec.tex.needsUpdate = true;
+ }
+ function syncHpBarSprite(m) {
+@@ -83147,12 +83345,19 @@
+   const recTicks = recoveryTicksFor(m, sub.tickCount);
+   const recTotal = m._recoveryTotalTicks || recTicks;
+   const key = `${bar.hp}/${bar.maxHp}/${bar.damage}/${recTicks}/${recTotal}/${frame57 ? frame57.filledSegments : 0}/${frame57 ? frame57.hex : "ship"}`; // ROW57 (EE 4010): the frame's FILL measure rides the redraw key, so the bar redraws as the fill grammar's twelfths move
+-  if (rec.key !== key) { drawHpBarSprite(rec, bar, recTicks, recTotal, frame57 ? row57HpTintCss(frame57) : null); rec.key = key; }
++  const bandTicks95 = row95BandTicksFor(m); // ROW95DB (Ti): the death band's own ticks, read on the bar's player path
++  const bandFrame95 = bandTicks95 > 0 ? row95BandShapeFrame({ kind: m.kind, ticks: bandTicks95, stance: monsterThreatStance(m) }) : null; // ROW95DB (Sm+Ta)
++  const key95 = `${key}/${bandFrame95 ? bandFrame95.ticks : 0}/${bandFrame95 ? bandFrame95.scentClass : "-"}`;
++  rec.bandFrame95In = bandFrame95;
++  if (rec.key !== key95) { drawHpBarSprite(rec, bar, recTicks, recTotal, frame57 ? row57HpTintCss(frame57) : null); rec.key = key95; }
++  rec.deathBand95 = bandFrame95; // ROW95DB: the band frame recorded on the bar's own record
++  rec.sprite.userData.deathBand95 = bandFrame95; // ROW95DB: ... and on the bar sprite, readable in play via the deathBand95 hook
++  if (bandFrame95) row95DeathBandLast = bandFrame95;
+   rec.hpShape57 = frame57; // ROW57 (EE 4010): the frame is recorded on the bar's own record
+   rec.sprite.userData.hpShape57 = frame57; // ROW57 (EE 4010): ... and on the bar sprite's own userData, readable in play via the hpShape57 hook
+   const p = monsterWorldPos(m);
+   rec.sprite.position.set(p.x, p.y + bar.yOffset, p.z);
+-  rec.sprite.scale.set(bar.width, bar.height, 1);
++  rec.sprite.scale.set(bar.width, bar.height * (rec.canvas.height / 36), 1); // ROW95DB: a third row grows the sprite, never squashes the rows
+   return true;
+ }
+ // EE 1023 (item 3): when the fox's blow last landed on each thing —
+@@ -85474,6 +85679,7 @@
+     if (recoveryClosingCueDue(recoveryPrevTicks.get(m.id) || 0, recTicksR95) &&
+         typeof sfx.recoveryReady === "function") sfx.recoveryReady();
+     recoveryPrevTicks.set(m.id, recTicksR95);
++    if (typeof row95StepDeathBand === "function") row95StepDeathBand(m); // ROW95DB (To): the death band's (re)arming edge sounds the band's own touch
+     // Banter glimpse tracking: a dark thing's phase turning visible
+     // is a glimpse; its ending is one too. The wisp stays in the
+     // light and is never a familiar.
+@@ -99547,7 +99753,8 @@
+   portalShape10: () => row10PortalShapeLast || null, // ROW10 (EE 4186): the Sm+Ta frame the last portal-code crossing resolves, readable in play
+   doorCheck62: () => (typeof row62DoorCheckRecord === "function" ? row62DoorCheckRecord(Date.now()) : null), // ROW62 (EE 4193): the door check's record, readable in play
+   doorShape62: () => row62DoorShapeLast || null, // ROW62 (EE 4193): the door check's POINTED frame
+-  portalTime10: () => row10PortalTimeLast || null, // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play
++  portalTime10: () => row10PortalTimeLast || null,
++  deathBand95: () => row95DeathBandLast || null, // ROW95DB: the death-band frame the HP-bar sprite last drew (Ti ticks, Sm class, Ta BEAST FILL), readable in play // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play
+   portraitScent11: () => row11PortraitScentLast || null, // ROW11 (EE 4193): the Sm frame the last portrait showing resolves, readable in play
+   portraitTime11: () => row11PortraitTimeLast || null, // ROW11 (EE 4193): the Ti frame -- the portrait showings' own session record, readable in play
+   portraitTouch11: () => row11PortraitTouchLast || null, // ROW11 (EE 4193): the To frame -- the last portrait showing's own impact resolution, readable in play
+diff -ruN a/builds/demo369/game3.js b/builds/demo369/game3.js
+--- a/builds/demo369/game3.js	2026-12-12 10:42:19.813540957 -0600
++++ b/builds/demo369/game3.js	2026-12-12 10:42:19.813540957 -0600
+@@ -8552,6 +8552,116 @@
+   return 1 - t / ROW62_FLASH_MS;
+ }
+ // ROW62ALL6-END
++
++// ROW95DB-BEGIN
++// ---------- ROW 95 (producer delta, from Grok Bot, Grok/xAI lane):
++// Death-band mechanism fix -- the four missing legs To, Sm, Ta, Ti.
++// Census (EE 3080, PACKET-5): Si stands (the EE 1998 spatial gates in
++// stepFightEvents decide whether a lunge/spit lands). The EE 4012
++// strict re-score narrowed the missing list to To, Sm, Ta, Ti, with
++// So credited narrowly (recoveryBreath/recoveryReady on a player path).
++//   Ti -- the heart. Will's EE 3285 ruling on this row: "Make the
++//   countdown readable -- a visible recovery window." The reader
++//   shipped at EE 3420/3423 (recoveryTicksFor, the pale recovery row
++//   under the monster's HP bar) reads the WIDE lunge's recovery
++//   window (_recoveryUntilTick = nextActionTick) and never the band
++//   ticks: deathBandTicks (world.js DEATH_BAND_TICKS 6, set by
++//   deathBandNote when a lunge/spit/shadow-spit WILL land, counted
++//   down on the fight clock) had only the monstersNear diag reader.
++//   Now the band ticks are read on the same player surface: while
++//   deathBandHolds(m.deathBandTicks), the monster's HP-bar sprite
++//   carries the death-band row -- DEATH_BAND_TICKS segments, filled
++//   for the band ticks remaining, draining one per fight-clock tick
++//   and gone when the band releases at 0. The shipped recovery row
++//   is untouched; when both windows stand the band row is drawn
++//   under the recovery row (the canvas grows by one row).
++//   To -- M4_ROWS[95] records seam null ("no death-band crossing
++//   event located") and is NOT forced (the Row 7 / Row 37 / Row 104
++//   precedent: a seam-locked row takes a record of its own in the
++//   shipped impact vocabulary). The death-band event as the view can
++//   see it is the band's (re)arming: deathBandTicks rising to
++//   DEATH_BAND_TICKS. row95BandTouch sounds ONE impact there --
++//   the striking kind's OWN material through materialForKind, the
++//   A2 hitTaken envelope (the band is armed by a strike that will
++//   land on the fox), force DERIVED 0.5 -- once per arming, never
++//   per frame, counted in sfx.stats.r95TouchRows.
++//   Sm -- at the same event the band row wears the striking kind's
++//   OWN GROK-1B class through scentClassFor (the Row 59/125
++//   derivation: the thing itself names its scent), hex from
++//   SCENT_CLASSES itself, state-marked classes refused (S-DANGER is
++//   a state overlay, never returned here), no hand hex, no new row.
++//   Colour must not lie: the band row is the kind's own class
++//   colour, never a borrowed or invented one.
++//   Ta -- the stance. The EE 3420 stance ease is a partial undo of
++//   the borrowed threat-stance pose with no GROK-1C assignment. Now
++//   the stance's shape while the band holds resolves through the M6
++//   resolver itself: shapeRecipe("monster:"+kind) -> family BEAST,
++//   the kind's own monster-<kind> primitive and silhouette key (the
++//   Row 59/125 precedent), verb FILL (GROK-1C's measure verb), its
++//   twelfths keyed to the band's own quantity -- the band ticks
++//   remaining of DEATH_BAND_TICKS (6 -> 12, 3 -> 6, 1 -> 2). The
++//   frame is DRAWN: the band row's filled segments are the FILL
++//   measure, and the frame (family, verb, primitive, silhouette
++//   key, twelfths, fill) is recorded on the bar sprite's userData
++//   (dataset-equivalent surface record) and exposed by the
++//   deathBand95 play hook.
++// Pure (no DOM, no THREE, no clock of its own). No damage, gate,
++// interval or stance number moves: deathBandTicks is read, never
++// written; world.js is untouched.
++const ROW95_DEATHBAND = { row: 95, legs: "To+Sm+Ta+Ti",
++  site: "the death-band event: world.js deathBandNote arms m.deathBandTicks = DEATH_BAND_TICKS when a lunge/spit/shadow-spit will land; syncMonsterMeshes reads m.deathBandTicks per frame and, on the band's (re)arming edge (row95BandEdge), fires row95BandTouch (To); syncHpBarSprite reads m.deathBandTicks (Ti) and drawHpBarSprite draws the death-band row on the monster HP-bar sprite -- segments filled for the ticks remaining, wearing the kind's own class hex (Sm), the filled share the BEAST FILL frame's measure (Ta)" };
++const ROW95_TOUCH = { row: 95, action: "A2", force: 0.5,
++  why: "DERIVED: M4_ROWS[95] records seam null and stands unforced; the material is the striking kind's own through materialForKind; A2 hitTaken is the envelope of a strike taken by the fox, which is what arms the band; force 0.5, the M4b contact default" };
++function row95BandTicksFor(m) {
++  if (!m) return 0;
++  const t = Math.floor(Number(m.deathBandTicks) || 0);
++  return t > 0 ? t : 0;
++}
++function row95BandSegmentsFor(ticks, total) {
++  const n = Math.max(1, Math.floor(Number(total) || DEATH_BAND_TICKS));
++  const r = Math.max(0, Math.min(n, Math.floor(Number(ticks) || 0)));
++  return Array.from({ length: n }, (_, i) => i < r);
++}
++function row95BandEdge(prevTicks, ticks) {
++  return (Number(ticks) || 0) > 0 && (Number(ticks) || 0) > (Number(prevTicks) || 0);
++}
++function row95BandScentClass(kind) {
++  const cls = typeof kind === "string" ? scentClassFor(kind) : null;
++  return cls && Object.prototype.hasOwnProperty.call(SCENT_CLASSES, cls) && !SCENT_CLASSES[cls].state ? cls : null;
++}
++function row95BandHex(kind) {
++  const cls = row95BandScentClass(kind);
++  return cls ? SCENT_CLASSES[cls].hex : null;
++}
++function row95BandShapeFrame(input) {
++  const st = input && typeof input === "object" ? input : null;
++  if (!st) return null;
++  const kind = typeof st.kind === "string" ? st.kind : null;
++  if (!kind) return null;
++  const ticks = Math.floor(Number(st.ticks) || 0);
++  if (!(ticks > 0)) return null;
++  const total = DEATH_BAND_TICKS;
++  const remaining = Math.min(total, ticks);
++  const cls = row95BandScentClass(kind);
++  if (!cls) return null;
++  const rec = shapeRecipe("monster:" + kind);
++  if (!rec || !rec.silhouetteKey) return null;
++  const stance = st.stance && typeof st.stance === "object" ? st.stance : null;
++  const filledSegments = Math.min(12, Math.max(1, Math.round(remaining / total * 12)));
++  return { verb: "FILL", family: rec.family, primitive: rec.primitive, silhouetteKey: rec.silhouetteKey,
++    appendages: rec.appendages.slice(),
++    scentClass: cls, hex: row95BandHex(kind),
++    fill: filledSegments / 12, segments: 12, filledSegments,
++    ticks: remaining, total, stanceActive: !!(stance && stance.active === true), kind };
++}
++function row95TouchResolve(kind) {
++  if (typeof kind !== "string" || !kind) return null;
++  const material = materialForKind(kind);
++  const recipe = impactRecipe(material, ROW95_TOUCH.action, ROW95_TOUCH.force, {});
++  if (!recipe) return null;
++  return { row: String(ROW95_TOUCH.row), material, action: ROW95_TOUCH.action, force: ROW95_TOUCH.force, kind, recipe };
++}
++// ROW95DB-END
+ let xsGrainAt = 0, xsGrainRealm = null, xsGrainOffs = null, xsGrainKey = "", xsGrainGust = false;
+ const xsGrainW = grainScentWeights();
+ function stepGrains(now) {
+@@ -13457,6 +13567,63 @@
+ }
+ // ROW58-RUNTIME-END
+ 
++// ROW95DB-RUNTIME-BEGIN
++// ROW 95 (producer delta, from Grok Bot, Grok/xAI lane): the
++// death band's touch, scent, shape and readable countdown.
++// row95StepDeathBand(m) runs per frame from syncMonsterMeshes,
++// beside the shipped ROW-95 recovery read, typeof-guarded (the
++// extraction rigs run syncMonsterMeshes with stub scopes). It
++// reads m.deathBandTicks and, on the band's (re)arming edge
++// (row95BandEdge: the ticks rose), sounds row95BandTouch once.
++// row95BandTouch plays the resolved impact through the shipped
++// sfx.impactSound and counts it in sfx.stats.r95TouchRows.
++// The drawing is the HP-bar sprite's: syncHpBarSprite reads
++// row95BandTicksFor(m), resolves row95BandShapeFrame and hands
++// the frame to drawHpBarSprite, which draws the death-band row.
++// The frame stands on rec.deathBand95 and sprite.userData.
++const ROW95DB_SEAMS = {};
++const row95BandPrevTicks = new Map(); // monster id -> band ticks last frame
++var row95DeathBandLast; // the latest band frame drawn on any bar
++function row95BandTouch(kind) {
++  const a = row95TouchResolve(kind);
++  if (!a) return null;
++  ROW95DB_SEAMS[95] = (ROW95DB_SEAMS[95] || 0) + 1;
++  if (typeof sfx === "undefined" || !sfx || typeof sfx.impactSound !== "function") return null;
++  const r = sfx.impactSound(a.material, a.action, a.force, {});
++  if (r && sfx.stats && sfx.ctx && !sfx.muted) {
++    sfx.stats.r95TouchRows = sfx.stats.r95TouchRows || {};
++    sfx.stats.r95TouchRows[a.row] = (sfx.stats.r95TouchRows[a.row] || 0) + 1;
++  }
++  return r;
++}
++function row95StepDeathBand(m) {
++  if (!m) return false;
++  const ticks = row95BandTicksFor(m);
++  const prev = row95BandPrevTicks.get(m.id) || 0;
++  row95BandPrevTicks.set(m.id, ticks);
++  if (!row95BandEdge(prev, ticks)) return false;
++  row95BandTouch(m.kind);
++  return true;
++}
++function row95BandCss(frame) {
++  return frame && typeof frame.hex === "number" ? "#" + frame.hex.toString(16).padStart(6, "0") : null;
++}
++// Draws the death-band row: DEATH_BAND_TICKS segments, filled
++// for the ticks remaining, in the kind's own class colour.
++function row95DrawBandRow(ctx, W, y, frame) {
++  const total = frame.total;
++  const segs = row95BandSegmentsFor(frame.ticks, total);
++  const css = row95BandCss(frame) || MONSTER_HP_BAR.fillColor;
++  const w = W / total;
++  for (let i = 0; i < total; i++) {
++    ctx.fillStyle = segs[i] ? css : RECOVERY_SEGMENT_EMPTY;
++    ctx.fillRect(i * w + 1, y, Math.max(1, w - 2), 12);
++  }
++  ctx.strokeStyle = "rgba(255,255,255,0.85)";
++  ctx.lineWidth = 2;
++  ctx.strokeRect(1, y, W - 2, 12);
++}
++// ROW95DB-RUNTIME-END
+ // ROW57-RUNTIME-BEGIN
+ // ROW 57 (EE 4010): the frame the bar currently wears, per
+ // monster id -- read off the bar's own record (hpBarSprites),
+@@ -13468,7 +13635,12 @@
+ // ROW57-RUNTIME-END
+ 
+ function drawHpBarSprite(rec, bar, recTicks = 0, recTotal = 0, tintCss57 = null) {
++  const bandFrame95 = rec.bandFrame95In || null; // ROW95DB: the death-band frame, handed in on the bar record (the shipped signature stands)
+   const { ctx, canvas } = rec;
++  // ROW95DB: size the canvas BEFORE any drawing (resizing clears it):
++  // 50 only while both the recovery window and the death band stand.
++  const wantH95 = bandFrame95 && bandFrame95.ticks > 0 && recTicks > 0 ? 50 : 36;
++  if (canvas.height !== wantH95) canvas.height = wantH95;
+   const W = canvas.width, H = canvas.height;
+   ctx.clearRect(0, 0, W, H);
+   // ROW57 (EE 4010): the fill wears the fighting kind's own GROK-1B class tint (Sm) when a frame resolved; the shipped cyan is the fallback for an unclassed kind only.
+@@ -13511,6 +13683,32 @@
+     }
+     ctx.strokeRect(1, 20, W - 2, 12);
+   }
++  // ROW95DB (producer delta): while the death band holds
++  // (deathBandTicks > 0), the bar carries the death-band row --
++  // the band's own countdown, readable (Will, EE 3285). With no
++  // recovery window it takes the recovery row's place under the
++  // compact HP row; with both windows standing the canvas grows
++  // by one row and the band row is drawn beneath the recovery
++  // row. With no band the drawing above is exactly the shipped
++  // bar (canvas back to 36).
++  if (bandFrame95 && bandFrame95.ticks > 0) {
++    if (recTicks > 0) {
++      row95DrawBandRow(ctx, W, 36, bandFrame95);
++    } else {
++      ctx.clearRect(0, 0, W, canvas.height);
++      ctx.fillStyle = MONSTER_HP_BAR.emptyColor;
++      ctx.fillRect(0, 2, W, 14);
++      ctx.fillStyle = tintCss57 || MONSTER_HP_BAR.fillColor; // ROW95DB: the same Row 57 tint rule
++      for (let i = 0; i < bar.maxHp; i++) {
++        if (!bar.segments[i]) continue;
++        ctx.fillRect(i * segW + 1, 3, Math.max(1, segW - 2), 12);
++      }
++      ctx.strokeStyle = "rgba(255,255,255,0.85)";
++      ctx.lineWidth = 2;
++      ctx.strokeRect(1, 3, W - 2, 12);
++      row95DrawBandRow(ctx, W, 20, bandFrame95);
++    }
++  }
+   rec.tex.needsUpdate = true;
+ }
+ function syncHpBarSprite(m) {
+@@ -13532,12 +13730,19 @@
+   const recTicks = recoveryTicksFor(m, sub.tickCount);
+   const recTotal = m._recoveryTotalTicks || recTicks;
+   const key = `${bar.hp}/${bar.maxHp}/${bar.damage}/${recTicks}/${recTotal}/${frame57 ? frame57.filledSegments : 0}/${frame57 ? frame57.hex : "ship"}`; // ROW57 (EE 4010): the frame's FILL measure rides the redraw key, so the bar redraws as the fill grammar's twelfths move
+-  if (rec.key !== key) { drawHpBarSprite(rec, bar, recTicks, recTotal, frame57 ? row57HpTintCss(frame57) : null); rec.key = key; }
++  const bandTicks95 = row95BandTicksFor(m); // ROW95DB (Ti): the death band's own ticks, read on the bar's player path
++  const bandFrame95 = bandTicks95 > 0 ? row95BandShapeFrame({ kind: m.kind, ticks: bandTicks95, stance: monsterThreatStance(m) }) : null; // ROW95DB (Sm+Ta)
++  const key95 = `${key}/${bandFrame95 ? bandFrame95.ticks : 0}/${bandFrame95 ? bandFrame95.scentClass : "-"}`;
++  rec.bandFrame95In = bandFrame95;
++  if (rec.key !== key95) { drawHpBarSprite(rec, bar, recTicks, recTotal, frame57 ? row57HpTintCss(frame57) : null); rec.key = key95; }
++  rec.deathBand95 = bandFrame95; // ROW95DB: the band frame recorded on the bar's own record
++  rec.sprite.userData.deathBand95 = bandFrame95; // ROW95DB: ... and on the bar sprite, readable in play via the deathBand95 hook
++  if (bandFrame95) row95DeathBandLast = bandFrame95;
+   rec.hpShape57 = frame57; // ROW57 (EE 4010): the frame is recorded on the bar's own record
+   rec.sprite.userData.hpShape57 = frame57; // ROW57 (EE 4010): ... and on the bar sprite's own userData, readable in play via the hpShape57 hook
+   const p = monsterWorldPos(m);
+   rec.sprite.position.set(p.x, p.y + bar.yOffset, p.z);
+-  rec.sprite.scale.set(bar.width, bar.height, 1);
++  rec.sprite.scale.set(bar.width, bar.height * (rec.canvas.height / 36), 1); // ROW95DB: a third row grows the sprite, never squashes the rows
+   return true;
+ }
+ // EE 1023 (item 3): when the fox's blow last landed on each thing —
+@@ -15859,6 +16064,7 @@
+     if (recoveryClosingCueDue(recoveryPrevTicks.get(m.id) || 0, recTicksR95) &&
+         typeof sfx.recoveryReady === "function") sfx.recoveryReady();
+     recoveryPrevTicks.set(m.id, recTicksR95);
++    if (typeof row95StepDeathBand === "function") row95StepDeathBand(m); // ROW95DB (To): the death band's (re)arming edge sounds the band's own touch
+     // Banter glimpse tracking: a dark thing's phase turning visible
+     // is a glimpse; its ending is one too. The wisp stays in the
+     // light and is never a familiar.
+@@ -29932,7 +30138,8 @@
+   portalShape10: () => row10PortalShapeLast || null, // ROW10 (EE 4186): the Sm+Ta frame the last portal-code crossing resolves, readable in play
+   doorCheck62: () => (typeof row62DoorCheckRecord === "function" ? row62DoorCheckRecord(Date.now()) : null), // ROW62 (EE 4193): the door check's record, readable in play
+   doorShape62: () => row62DoorShapeLast || null, // ROW62 (EE 4193): the door check's POINTED frame
+-  portalTime10: () => row10PortalTimeLast || null, // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play
++  portalTime10: () => row10PortalTimeLast || null,
++  deathBand95: () => row95DeathBandLast || null, // ROW95DB: the death-band frame the HP-bar sprite last drew (Ti ticks, Sm class, Ta BEAST FILL), readable in play // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play
+   portraitScent11: () => row11PortraitScentLast || null, // ROW11 (EE 4193): the Sm frame the last portrait showing resolves, readable in play
+   portraitTime11: () => row11PortraitTimeLast || null, // ROW11 (EE 4193): the Ti frame -- the portrait showings' own session record, readable in play
+   portraitTouch11: () => row11PortraitTouchLast || null, // ROW11 (EE 4193): the To frame -- the last portrait showing's own impact resolution, readable in play
+diff -ruN a/builds/demo369/index.html b/builds/demo369/index.html
+--- a/builds/demo369/index.html	2026-12-12 10:42:19.881544172 -0600
++++ b/builds/demo369/index.html	2026-12-12 10:42:19.897544927 -0600
+@@ -80002,6 +80002,116 @@
+   return 1 - t / ROW62_FLASH_MS;
+ }
+ // ROW62ALL6-END
++
++// ROW95DB-BEGIN
++// ---------- ROW 95 (producer delta, from Grok Bot, Grok/xAI lane):
++// Death-band mechanism fix -- the four missing legs To, Sm, Ta, Ti.
++// Census (EE 3080, PACKET-5): Si stands (the EE 1998 spatial gates in
++// stepFightEvents decide whether a lunge/spit lands). The EE 4012
++// strict re-score narrowed the missing list to To, Sm, Ta, Ti, with
++// So credited narrowly (recoveryBreath/recoveryReady on a player path).
++//   Ti -- the heart. Will's EE 3285 ruling on this row: "Make the
++//   countdown readable -- a visible recovery window." The reader
++//   shipped at EE 3420/3423 (recoveryTicksFor, the pale recovery row
++//   under the monster's HP bar) reads the WIDE lunge's recovery
++//   window (_recoveryUntilTick = nextActionTick) and never the band
++//   ticks: deathBandTicks (world.js DEATH_BAND_TICKS 6, set by
++//   deathBandNote when a lunge/spit/shadow-spit WILL land, counted
++//   down on the fight clock) had only the monstersNear diag reader.
++//   Now the band ticks are read on the same player surface: while
++//   deathBandHolds(m.deathBandTicks), the monster's HP-bar sprite
++//   carries the death-band row -- DEATH_BAND_TICKS segments, filled
++//   for the band ticks remaining, draining one per fight-clock tick
++//   and gone when the band releases at 0. The shipped recovery row
++//   is untouched; when both windows stand the band row is drawn
++//   under the recovery row (the canvas grows by one row).
++//   To -- M4_ROWS[95] records seam null ("no death-band crossing
++//   event located") and is NOT forced (the Row 7 / Row 37 / Row 104
++//   precedent: a seam-locked row takes a record of its own in the
++//   shipped impact vocabulary). The death-band event as the view can
++//   see it is the band's (re)arming: deathBandTicks rising to
++//   DEATH_BAND_TICKS. row95BandTouch sounds ONE impact there --
++//   the striking kind's OWN material through materialForKind, the
++//   A2 hitTaken envelope (the band is armed by a strike that will
++//   land on the fox), force DERIVED 0.5 -- once per arming, never
++//   per frame, counted in sfx.stats.r95TouchRows.
++//   Sm -- at the same event the band row wears the striking kind's
++//   OWN GROK-1B class through scentClassFor (the Row 59/125
++//   derivation: the thing itself names its scent), hex from
++//   SCENT_CLASSES itself, state-marked classes refused (S-DANGER is
++//   a state overlay, never returned here), no hand hex, no new row.
++//   Colour must not lie: the band row is the kind's own class
++//   colour, never a borrowed or invented one.
++//   Ta -- the stance. The EE 3420 stance ease is a partial undo of
++//   the borrowed threat-stance pose with no GROK-1C assignment. Now
++//   the stance's shape while the band holds resolves through the M6
++//   resolver itself: shapeRecipe("monster:"+kind) -> family BEAST,
++//   the kind's own monster-<kind> primitive and silhouette key (the
++//   Row 59/125 precedent), verb FILL (GROK-1C's measure verb), its
++//   twelfths keyed to the band's own quantity -- the band ticks
++//   remaining of DEATH_BAND_TICKS (6 -> 12, 3 -> 6, 1 -> 2). The
++//   frame is DRAWN: the band row's filled segments are the FILL
++//   measure, and the frame (family, verb, primitive, silhouette
++//   key, twelfths, fill) is recorded on the bar sprite's userData
++//   (dataset-equivalent surface record) and exposed by the
++//   deathBand95 play hook.
++// Pure (no DOM, no THREE, no clock of its own). No damage, gate,
++// interval or stance number moves: deathBandTicks is read, never
++// written; world.js is untouched.
++const ROW95_DEATHBAND = { row: 95, legs: "To+Sm+Ta+Ti",
++  site: "the death-band event: world.js deathBandNote arms m.deathBandTicks = DEATH_BAND_TICKS when a lunge/spit/shadow-spit will land; syncMonsterMeshes reads m.deathBandTicks per frame and, on the band's (re)arming edge (row95BandEdge), fires row95BandTouch (To); syncHpBarSprite reads m.deathBandTicks (Ti) and drawHpBarSprite draws the death-band row on the monster HP-bar sprite -- segments filled for the ticks remaining, wearing the kind's own class hex (Sm), the filled share the BEAST FILL frame's measure (Ta)" };
++const ROW95_TOUCH = { row: 95, action: "A2", force: 0.5,
++  why: "DERIVED: M4_ROWS[95] records seam null and stands unforced; the material is the striking kind's own through materialForKind; A2 hitTaken is the envelope of a strike taken by the fox, which is what arms the band; force 0.5, the M4b contact default" };
++function row95BandTicksFor(m) {
++  if (!m) return 0;
++  const t = Math.floor(Number(m.deathBandTicks) || 0);
++  return t > 0 ? t : 0;
++}
++function row95BandSegmentsFor(ticks, total) {
++  const n = Math.max(1, Math.floor(Number(total) || DEATH_BAND_TICKS));
++  const r = Math.max(0, Math.min(n, Math.floor(Number(ticks) || 0)));
++  return Array.from({ length: n }, (_, i) => i < r);
++}
++function row95BandEdge(prevTicks, ticks) {
++  return (Number(ticks) || 0) > 0 && (Number(ticks) || 0) > (Number(prevTicks) || 0);
++}
++function row95BandScentClass(kind) {
++  const cls = typeof kind === "string" ? scentClassFor(kind) : null;
++  return cls && Object.prototype.hasOwnProperty.call(SCENT_CLASSES, cls) && !SCENT_CLASSES[cls].state ? cls : null;
++}
++function row95BandHex(kind) {
++  const cls = row95BandScentClass(kind);
++  return cls ? SCENT_CLASSES[cls].hex : null;
++}
++function row95BandShapeFrame(input) {
++  const st = input && typeof input === "object" ? input : null;
++  if (!st) return null;
++  const kind = typeof st.kind === "string" ? st.kind : null;
++  if (!kind) return null;
++  const ticks = Math.floor(Number(st.ticks) || 0);
++  if (!(ticks > 0)) return null;
++  const total = DEATH_BAND_TICKS;
++  const remaining = Math.min(total, ticks);
++  const cls = row95BandScentClass(kind);
++  if (!cls) return null;
++  const rec = shapeRecipe("monster:" + kind);
++  if (!rec || !rec.silhouetteKey) return null;
++  const stance = st.stance && typeof st.stance === "object" ? st.stance : null;
++  const filledSegments = Math.min(12, Math.max(1, Math.round(remaining / total * 12)));
++  return { verb: "FILL", family: rec.family, primitive: rec.primitive, silhouetteKey: rec.silhouetteKey,
++    appendages: rec.appendages.slice(),
++    scentClass: cls, hex: row95BandHex(kind),
++    fill: filledSegments / 12, segments: 12, filledSegments,
++    ticks: remaining, total, stanceActive: !!(stance && stance.active === true), kind };
++}
++function row95TouchResolve(kind) {
++  if (typeof kind !== "string" || !kind) return null;
++  const material = materialForKind(kind);
++  const recipe = impactRecipe(material, ROW95_TOUCH.action, ROW95_TOUCH.force, {});
++  if (!recipe) return null;
++  return { row: String(ROW95_TOUCH.row), material, action: ROW95_TOUCH.action, force: ROW95_TOUCH.force, kind, recipe };
++}
++// ROW95DB-END
+ let xsGrainAt = 0, xsGrainRealm = null, xsGrainOffs = null, xsGrainKey = "", xsGrainGust = false;
+ const xsGrainW = grainScentWeights();
+ function stepGrains(now) {
+@@ -84907,6 +85017,63 @@
+ }
+ // ROW58-RUNTIME-END
+ 
++// ROW95DB-RUNTIME-BEGIN
++// ROW 95 (producer delta, from Grok Bot, Grok/xAI lane): the
++// death band's touch, scent, shape and readable countdown.
++// row95StepDeathBand(m) runs per frame from syncMonsterMeshes,
++// beside the shipped ROW-95 recovery read, typeof-guarded (the
++// extraction rigs run syncMonsterMeshes with stub scopes). It
++// reads m.deathBandTicks and, on the band's (re)arming edge
++// (row95BandEdge: the ticks rose), sounds row95BandTouch once.
++// row95BandTouch plays the resolved impact through the shipped
++// sfx.impactSound and counts it in sfx.stats.r95TouchRows.
++// The drawing is the HP-bar sprite's: syncHpBarSprite reads
++// row95BandTicksFor(m), resolves row95BandShapeFrame and hands
++// the frame to drawHpBarSprite, which draws the death-band row.
++// The frame stands on rec.deathBand95 and sprite.userData.
++const ROW95DB_SEAMS = {};
++const row95BandPrevTicks = new Map(); // monster id -> band ticks last frame
++var row95DeathBandLast; // the latest band frame drawn on any bar
++function row95BandTouch(kind) {
++  const a = row95TouchResolve(kind);
++  if (!a) return null;
++  ROW95DB_SEAMS[95] = (ROW95DB_SEAMS[95] || 0) + 1;
++  if (typeof sfx === "undefined" || !sfx || typeof sfx.impactSound !== "function") return null;
++  const r = sfx.impactSound(a.material, a.action, a.force, {});
++  if (r && sfx.stats && sfx.ctx && !sfx.muted) {
++    sfx.stats.r95TouchRows = sfx.stats.r95TouchRows || {};
++    sfx.stats.r95TouchRows[a.row] = (sfx.stats.r95TouchRows[a.row] || 0) + 1;
++  }
++  return r;
++}
++function row95StepDeathBand(m) {
++  if (!m) return false;
++  const ticks = row95BandTicksFor(m);
++  const prev = row95BandPrevTicks.get(m.id) || 0;
++  row95BandPrevTicks.set(m.id, ticks);
++  if (!row95BandEdge(prev, ticks)) return false;
++  row95BandTouch(m.kind);
++  return true;
++}
++function row95BandCss(frame) {
++  return frame && typeof frame.hex === "number" ? "#" + frame.hex.toString(16).padStart(6, "0") : null;
++}
++// Draws the death-band row: DEATH_BAND_TICKS segments, filled
++// for the ticks remaining, in the kind's own class colour.
++function row95DrawBandRow(ctx, W, y, frame) {
++  const total = frame.total;
++  const segs = row95BandSegmentsFor(frame.ticks, total);
++  const css = row95BandCss(frame) || MONSTER_HP_BAR.fillColor;
++  const w = W / total;
++  for (let i = 0; i < total; i++) {
++    ctx.fillStyle = segs[i] ? css : RECOVERY_SEGMENT_EMPTY;
++    ctx.fillRect(i * w + 1, y, Math.max(1, w - 2), 12);
++  }
++  ctx.strokeStyle = "rgba(255,255,255,0.85)";
++  ctx.lineWidth = 2;
++  ctx.strokeRect(1, y, W - 2, 12);
++}
++// ROW95DB-RUNTIME-END
+ // ROW57-RUNTIME-BEGIN
+ // ROW 57 (EE 4010): the frame the bar currently wears, per
+ // monster id -- read off the bar's own record (hpBarSprites),
+@@ -84918,7 +85085,12 @@
+ // ROW57-RUNTIME-END
+ 
+ function drawHpBarSprite(rec, bar, recTicks = 0, recTotal = 0, tintCss57 = null) {
++  const bandFrame95 = rec.bandFrame95In || null; // ROW95DB: the death-band frame, handed in on the bar record (the shipped signature stands)
+   const { ctx, canvas } = rec;
++  // ROW95DB: size the canvas BEFORE any drawing (resizing clears it):
++  // 50 only while both the recovery window and the death band stand.
++  const wantH95 = bandFrame95 && bandFrame95.ticks > 0 && recTicks > 0 ? 50 : 36;
++  if (canvas.height !== wantH95) canvas.height = wantH95;
+   const W = canvas.width, H = canvas.height;
+   ctx.clearRect(0, 0, W, H);
+   // ROW57 (EE 4010): the fill wears the fighting kind's own GROK-1B class tint (Sm) when a frame resolved; the shipped cyan is the fallback for an unclassed kind only.
+@@ -84961,6 +85133,32 @@
+     }
+     ctx.strokeRect(1, 20, W - 2, 12);
+   }
++  // ROW95DB (producer delta): while the death band holds
++  // (deathBandTicks > 0), the bar carries the death-band row --
++  // the band's own countdown, readable (Will, EE 3285). With no
++  // recovery window it takes the recovery row's place under the
++  // compact HP row; with both windows standing the canvas grows
++  // by one row and the band row is drawn beneath the recovery
++  // row. With no band the drawing above is exactly the shipped
++  // bar (canvas back to 36).
++  if (bandFrame95 && bandFrame95.ticks > 0) {
++    if (recTicks > 0) {
++      row95DrawBandRow(ctx, W, 36, bandFrame95);
++    } else {
++      ctx.clearRect(0, 0, W, canvas.height);
++      ctx.fillStyle = MONSTER_HP_BAR.emptyColor;
++      ctx.fillRect(0, 2, W, 14);
++      ctx.fillStyle = tintCss57 || MONSTER_HP_BAR.fillColor; // ROW95DB: the same Row 57 tint rule
++      for (let i = 0; i < bar.maxHp; i++) {
++        if (!bar.segments[i]) continue;
++        ctx.fillRect(i * segW + 1, 3, Math.max(1, segW - 2), 12);
++      }
++      ctx.strokeStyle = "rgba(255,255,255,0.85)";
++      ctx.lineWidth = 2;
++      ctx.strokeRect(1, 3, W - 2, 12);
++      row95DrawBandRow(ctx, W, 20, bandFrame95);
++    }
++  }
+   rec.tex.needsUpdate = true;
+ }
+ function syncHpBarSprite(m) {
+@@ -84982,12 +85180,19 @@
+   const recTicks = recoveryTicksFor(m, sub.tickCount);
+   const recTotal = m._recoveryTotalTicks || recTicks;
+   const key = `${bar.hp}/${bar.maxHp}/${bar.damage}/${recTicks}/${recTotal}/${frame57 ? frame57.filledSegments : 0}/${frame57 ? frame57.hex : "ship"}`; // ROW57 (EE 4010): the frame's FILL measure rides the redraw key, so the bar redraws as the fill grammar's twelfths move
+-  if (rec.key !== key) { drawHpBarSprite(rec, bar, recTicks, recTotal, frame57 ? row57HpTintCss(frame57) : null); rec.key = key; }
++  const bandTicks95 = row95BandTicksFor(m); // ROW95DB (Ti): the death band's own ticks, read on the bar's player path
++  const bandFrame95 = bandTicks95 > 0 ? row95BandShapeFrame({ kind: m.kind, ticks: bandTicks95, stance: monsterThreatStance(m) }) : null; // ROW95DB (Sm+Ta)
++  const key95 = `${key}/${bandFrame95 ? bandFrame95.ticks : 0}/${bandFrame95 ? bandFrame95.scentClass : "-"}`;
++  rec.bandFrame95In = bandFrame95;
++  if (rec.key !== key95) { drawHpBarSprite(rec, bar, recTicks, recTotal, frame57 ? row57HpTintCss(frame57) : null); rec.key = key95; }
++  rec.deathBand95 = bandFrame95; // ROW95DB: the band frame recorded on the bar's own record
++  rec.sprite.userData.deathBand95 = bandFrame95; // ROW95DB: ... and on the bar sprite, readable in play via the deathBand95 hook
++  if (bandFrame95) row95DeathBandLast = bandFrame95;
+   rec.hpShape57 = frame57; // ROW57 (EE 4010): the frame is recorded on the bar's own record
+   rec.sprite.userData.hpShape57 = frame57; // ROW57 (EE 4010): ... and on the bar sprite's own userData, readable in play via the hpShape57 hook
+   const p = monsterWorldPos(m);
+   rec.sprite.position.set(p.x, p.y + bar.yOffset, p.z);
+-  rec.sprite.scale.set(bar.width, bar.height, 1);
++  rec.sprite.scale.set(bar.width, bar.height * (rec.canvas.height / 36), 1); // ROW95DB: a third row grows the sprite, never squashes the rows
+   return true;
+ }
+ // EE 1023 (item 3): when the fox's blow last landed on each thing —
+@@ -87309,6 +87514,7 @@
+     if (recoveryClosingCueDue(recoveryPrevTicks.get(m.id) || 0, recTicksR95) &&
+         typeof sfx.recoveryReady === "function") sfx.recoveryReady();
+     recoveryPrevTicks.set(m.id, recTicksR95);
++    if (typeof row95StepDeathBand === "function") row95StepDeathBand(m); // ROW95DB (To): the death band's (re)arming edge sounds the band's own touch
+     // Banter glimpse tracking: a dark thing's phase turning visible
+     // is a glimpse; its ending is one too. The wisp stays in the
+     // light and is never a familiar.
+@@ -101382,7 +101588,8 @@
+   portalShape10: () => row10PortalShapeLast || null, // ROW10 (EE 4186): the Sm+Ta frame the last portal-code crossing resolves, readable in play
+   doorCheck62: () => (typeof row62DoorCheckRecord === "function" ? row62DoorCheckRecord(Date.now()) : null), // ROW62 (EE 4193): the door check's record, readable in play
+   doorShape62: () => row62DoorShapeLast || null, // ROW62 (EE 4193): the door check's POINTED frame
+-  portalTime10: () => row10PortalTimeLast || null, // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play
++  portalTime10: () => row10PortalTimeLast || null,
++  deathBand95: () => row95DeathBandLast || null, // ROW95DB: the death-band frame the HP-bar sprite last drew (Ti ticks, Sm class, Ta BEAST FILL), readable in play // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play // ROW10 (EE 4186): the Ti frame -- the code crossings' own session record, readable in play // ROW9 (EE 4179): the Ti frame -- the flight's own session record, readable in play // ROW104 (EE 4161): the presence frame the thermal tick last read, readable in play // ROW103 (EE 4156): the sky frame the presentation last read, readable in play // ROW98 (EE 4150): the drift frame the turning sky last read, readable in play // ROWD2 (EE 4144): the Sm+Ta frame the last off-screen hit resolves, readable in play // ROW127 (EE 4137): the Sm+Ta frame the last landed hit resolves, readable in play // ROW125 (EE 4130): the Sm+Ta frame the last threat presentation resolves, readable in play // ROW119 (EE 4124): the Sm+Ta frame the last travel landing resolves, readable in play // ROW113 (EE 4119): the Sm+Ta frame the last sliders crossing resolves, readable in play // ROW112 (EE 4113): the Sm+Ta frame the last landing resolves, readable in play // ROW106 (EE 4108): the Sm+Ta frame the last touch-row press resolves, readable in play // ROW100 (EE 4102): the Sm+Ta frame the last more-menu fold resolves, readable in play // ROW93 (EE 4096): the Sm+Ta frame the last true proximity auto-attack resolves, readable in play // ROW92 (EE 4091): the Sm+Ta frame the last preference-gated auto swing resolves, readable in play // ROW88 (EE 4085): the Sm+Ta frame the last stride resolves, readable in play // ROW85 (EE 4079): the Sm+Ta frame the last auto-capture resolves, readable in play // ROW83 (EE 4074): the Sm+Ta frame the last chirp resolves, readable in play // ROW82 (EE 4069): the Sm+Ta frame the last snapshot resolves, readable in play // ROW79 (EE 4062): the Sm+Ta frame the Prince's ear-flick resolves, readable in play
+   portraitScent11: () => row11PortraitScentLast || null, // ROW11 (EE 4193): the Sm frame the last portrait showing resolves, readable in play
+   portraitTime11: () => row11PortraitTimeLast || null, // ROW11 (EE 4193): the Ti frame -- the portrait showings' own session record, readable in play
+   portraitTouch11: () => row11PortraitTouchLast || null, // ROW11 (EE 4193): the To frame -- the last portrait showing's own impact resolution, readable in play
+diff -ruN a/builds/demo369/lite.html b/builds/demo369/lite.html
+--- a/builds/demo369/lite.html	2026-12-12 10:42:19.953547575 -0600
++++ b/builds/demo369/lite.html	2026-12-12 10:42:19.953547575 -0600
+@@ -78,7 +78,7 @@
+ // fetched, decompressed bytes produced, scrolls parsed — no timers.
+ const LOADER_MIN_VISIBLE_MS = 5000; // A2-LOAD item 1: at least 5 seconds of visibility
+ const loaderShownAt = Date.now();
+-const LOADER = {"ee": "4204", "packageUrl": "assets/4204/nova-fox.phext.gz", "packageBytes": 1181885, "phextBytes": 3593788, "phextSha256": "5e670c43bd041dc94515a7f6abb822b8e7497b1d6264c9aa37e21ebc39fe3da9", "scrollCount": 57, "fullUrl": "index.html"};
++const LOADER = {"ee": "4204", "packageUrl": "assets/4204/nova-fox.phext.gz", "packageBytes": 1183686, "phextBytes": 3602429, "phextSha256": "a9081e1033138a0581caf1603641a5918ad85ee72d50f2d6a5ad1641d24c4fd4", "scrollCount": 57, "fullUrl": "index.html"};
+ const TRAIL_FLAVOR = ["reticulating splines", "charging batteries", "greasing the gears", "polishing the portals", "counting backwards from infinity", "untangling the cables", "feeding the hamsters", "sharpening the pencils", "inflating the tires", "brewing the coffee", "sorting the mail", "winding the clockwork", "dusting the shelves", "aligning the stars", "tuning the instruments", "oiling the hinges", "stacking the crates", "herding the electrons", "shuffling the deck", "tightening the bolts", "waxing the moon", "folding the laundry", "priming the pump", "sweeping the hangar", "labeling the boxes", "testing the echoes", "raising the periscope", "calibrating the compass"];
+ 
+ const $ = (id) => document.getElementById(id);
+diff -ruN a/builds/demo369/row95db-pins.mjs b/builds/demo369/row95db-pins.mjs
+--- a/builds/demo369/row95db-pins.mjs	1969-12-31 18:00:00.000000000 -0600
++++ b/builds/demo369/row95db-pins.mjs	2026-12-12 10:42:19.953547575 -0600
+@@ -0,0 +1,172 @@
++// row95db-pins.mjs — ROW 95 death-band producer delta (from Grok Bot,
++// Grok/xAI lane): PIN-R95DB-0..6 + G.
++// Row 95 Death-band mechanism fix, the four legs the EE 4012 strict
++// re-score found missing: To, Sm, Ta, Ti. Heart = Ti: deathBandTicks
++// gets a reader on a player path (Will, EE 3285: "Make the countdown
++// readable — a visible recovery window").
++//
++// Behavioural where the code allows: the pure helpers are lifted from
++// game3.js with the Q4 shapeRecipe slice and world.js's own tables and
++// run directly; drawHpBarSprite is run against a recording 2d context
++// and a fake canvas, so the band row being DRAWN (segment count, fill
++// count, colour) is executed, not grepped. Wiring to the player path
++// is pinned on the source of syncHpBarSprite / syncMonsterMeshes.
++//
++// runRow95DeathBand(gameUrl) -> { pins: [{ id, ok, note }] }
++import { readFileSync } from "node:fs";
++
++export async function runRow95DeathBand(gameUrl) {
++  const pins = [];
++  const pin = (id, ok, note = "") => pins.push({ id, ok: !!ok, note: String(note) });
++  const g = readFileSync(gameUrl, "utf8");
++  const W = await import(new URL("./world.js", gameUrl).href);
++  const block = (a, b) => { const i = g.indexOf(a), j = g.indexOf(b); return i >= 0 && j > i ? g.slice(i, j) : null; };
++  const fnSrc = (name) => {
++    const i = g.indexOf("function " + name + "(");
++    if (i < 0) return null;
++    let d = 0, k = g.indexOf("{", i);
++    for (let p = k; p < g.length; p++) { if (g[p] === "{") d++; else if (g[p] === "}") { d--; if (d === 0) return g.slice(i, p + 1); } }
++    return null;
++  };
++
++  let H = null;
++  try {
++    const i = g.indexOf("const Q4_MUFFIN_STAGES"), j = g.indexOf("// Q4-END");
++    if (i >= 0 && j > i) H = new Function(g.slice(i, j) + "; return { shapeRecipe };")();
++  } catch { H = null; }
++
++  let P = null;
++  const pure = block("// ROW95DB-BEGIN", "// ROW95DB-END");
++  if (pure && H) {
++    try {
++      P = new Function("shapeRecipe", "scentClassFor", "SCENT_CLASSES", "DEATH_BAND_TICKS", "materialForKind", "impactRecipe",
++        pure + "\nreturn { ROW95_DEATHBAND, ROW95_TOUCH, row95BandTicksFor, row95BandSegmentsFor, row95BandEdge, row95BandScentClass, row95BandHex, row95BandShapeFrame, row95TouchResolve };")(
++        H.shapeRecipe, W.scentClassFor, W.SCENT_CLASSES, W.DEATH_BAND_TICKS,
++        (kind) => (kind === "bouncer" || kind === "guardian" ? "M4" : "M1"),
++        (material, action, force) => ({ material, action, force }));
++    } catch { P = null; }
++  }
++
++  const bi = g.indexOf("// ROW95DB-BEGIN");
++  pin("PIN-R95DB-0", !!P && bi > g.indexOf("// ROW11TOSMTI-END") && bi < g.indexOf("function stepGrains(now)") &&
++    P.ROW95_DEATHBAND.row === 95 && P.ROW95_DEATHBAND.legs === "To+Sm+Ta+Ti" && /deathBandTicks/.test(P.ROW95_DEATHBAND.site),
++    "game3.js carries the ROW95DB block in the carrier region; its record names row 95, legs To+Sm+Ta+Ti and the deathBandTicks site");
++
++  // Ti — the reader
++  let ti = false, tiNote = "no block";
++  if (P) {
++    const s6 = P.row95BandSegmentsFor(6, 6), s3 = P.row95BandSegmentsFor(3, 6), s0 = P.row95BandSegmentsFor(0, 6);
++    ti = P.row95BandTicksFor({ deathBandTicks: 4 }) === 4 && P.row95BandTicksFor({ deathBandTicks: 0 }) === 0 &&
++      P.row95BandTicksFor({}) === 0 && P.row95BandTicksFor(null) === 0 &&
++      W.DEATH_BAND_TICKS === 6 &&
++      s6.length === 6 && s6.filter(Boolean).length === 6 && s3.filter(Boolean).length === 3 && s0.filter(Boolean).length === 0 &&
++      P.row95BandEdge(0, 6) === true && P.row95BandEdge(6, 5) === false && P.row95BandEdge(2, 6) === true && P.row95BandEdge(0, 0) === false;
++    tiNote = "segments 6/3/0 -> " + [s6, s3, s0].map((s) => s.filter(Boolean).length).join("/");
++  }
++  pin("PIN-R95DB-1", ti, "Ti: row95BandTicksFor reads m.deathBandTicks itself (the band's own countdown, DEATH_BAND_TICKS 6), row95BandSegmentsFor drains one filled segment per band tick, row95BandEdge marks the band's (re)arming. " + tiNote);
++
++  // Ti drawn on the player surface: run drawHpBarSprite
++  let drawn = false, dNote = "";
++  try {
++    const draw = fnSrc("drawHpBarSprite");
++    const rt = block("// ROW95DB-RUNTIME-BEGIN", "// ROW95DB-RUNTIME-END");
++    if (draw && rt && P) {
++      const ops = [];
++      const ctx = { fillStyle: "", strokeStyle: "", lineWidth: 0,
++        clearRect() {}, fillRect(x, y, w, h) { ops.push({ c: this.fillStyle, x, y, w, h }); }, strokeRect() {} };
++      const canvas = { width: 256, height: 36 };
++      const rec = { ctx, canvas, tex: {} , bandFrame95In: null };
++      const env = {
++        MONSTER_HP_BAR: W.MONSTER_HP_BAR, RECOVERY_SEGMENT_COLOR: "#ffe9a8", RECOVERY_SEGMENT_EMPTY: "#4a4433",
++        recoverySegmentsFor: (t, n) => Array.from({ length: n }, (_, i) => i < t),
++        row95BandSegmentsFor: P.row95BandSegmentsFor, row95BandCss: (f) => f && typeof f.hex === "number" ? "#" + f.hex.toString(16).padStart(6, "0") : null,
++      };
++      const rtBody = rt.replace("// ROW95DB-RUNTIME-BEGIN", "");
++      const run = new Function(...Object.keys(env), rtBody + "\n" + draw + "\nreturn drawHpBarSprite;")(...Object.values(env));
++      const bar = { maxHp: 3, segments: [true, true, false] };
++      const frame = P.row95BandShapeFrame({ kind: "husk", ticks: 4 });
++      rec.bandFrame95In = frame; ops.length = 0;
++      run(rec, bar, 0, 0, null);
++      const want = P.row95BandHex("husk");
++      const css = "#" + want.toString(16).padStart(6, "0");
++      const row = ops.filter((o) => o.y === 20 && o.h === 12);
++      const filled = row.filter((o) => o.c === css).length;
++      const h1 = canvas.height;
++      // both windows: canvas grows to 50, band row at y 36
++      ops.length = 0; run(rec, bar, 3, 5, null);
++      const row2 = ops.filter((o) => o.y === 36 && o.h === 12);
++      const h2 = canvas.height;
++      // band released: shipped drawing, canvas back to 36
++      rec.bandFrame95In = null; ops.length = 0; run(rec, bar, 0, 0, null);
++      const h3 = canvas.height;
++      const plain = ops.some((o) => o.y === 20);
++      drawn = row.length === 6 && filled === 4 && h1 === 36 && h2 === 50 && row2.length === 6 && row2.filter((o) => o.c === css).length === 4 && h3 === 36 && !plain;
++      dNote = "band row segs " + row.length + " filled " + filled + " colour " + css + " heights " + h1 + "/" + h2 + "/" + h3 + " both-row segs " + row2.length;
++    } else dNote = "drawHpBarSprite or runtime block missing";
++  } catch (e) { dNote = "threw " + e.message; }
++  const sync = fnSrc("syncHpBarSprite") || "";
++  pin("PIN-R95DB-2", drawn && sync.includes("row95BandTicksFor(m)") && sync.includes("drawHpBarSprite(rec, bar, recTicks, recTotal") &&
++    g.includes("if (syncHpBarSprite(m)) barSeen.add(m.id);"),
++    "Ti wired: syncHpBarSprite (called per frame from syncMonsterMeshes for every fighting monster's HP bar) reads row95BandTicksFor(m) and hands the band frame to drawHpBarSprite, which DRAWS the death-band row: 6 segments, filled = ticks remaining, on the bar the player sees. " + dNote);
++
++  // To
++  let to = false, toNote = "";
++  if (P) {
++    const a = P.row95TouchResolve("bouncer"), b = P.row95TouchResolve("husk");
++    to = !!a && a.row === "95" && a.material === "M4" && a.action === "A2" && a.force === 0.5 && !!b && b.material === "M1" &&
++      P.row95TouchResolve(null) === null;
++    toNote = a ? a.material + "/" + a.action + "/" + a.force : "null";
++  }
++  const smSync = g.slice(g.indexOf("function syncMonsterMeshes"), g.indexOf("function syncMonsterMeshes") + 60000);
++  const rtB = block("// ROW95DB-RUNTIME-BEGIN", "// ROW95DB-RUNTIME-END") || "";
++  pin("PIN-R95DB-3", to && rtB.includes("function row95BandTouch(kind)") && rtB.includes("sfx.impactSound(a.material, a.action, a.force, {})") &&
++    rtB.includes("sfx.stats.r95TouchRows") && smSync.includes("row95StepDeathBand(m)") && rtB.includes("row95BandEdge(prev, ticks)"),
++    "To: row95TouchResolve resolves the striking kind's own material through materialForKind with A2 hitTaken at 0.5; row95BandTouch plays it through the shipped sfx.impactSound, counted in sfx.stats.r95TouchRows; syncMonsterMeshes calls row95StepDeathBand(m) per frame, which sounds it once on the band's (re)arming edge. " + toNote);
++
++  // Sm
++  let sm = false, smNote = "";
++  if (P) {
++    const kinds = Object.keys(W.SCENT_KIND_CLASS);
++    sm = kinds.every((k) => P.row95BandScentClass(k) === W.scentClassFor(k) && P.row95BandHex(k) === W.SCENT_CLASSES[W.scentClassFor(k)].hex) &&
++      kinds.every((k) => P.row95BandScentClass(k) !== "S-DANGER") &&
++      P.row95BandScentClass("nope") === null && P.row95BandScentClass(null) === null &&
++      !/0x[0-9a-f]{6}/i.test(pure.replace(/\/\/.*$/gm, ""));
++    const f = P.row95BandShapeFrame({ kind: "surface", ticks: 6 });
++    sm = sm && !!f && f.scentClass === "S-SWEET" && f.hex === W.SCENT_CLASSES["S-SWEET"].hex;
++    smNote = "husk " + P.row95BandScentClass("husk") + ", surface " + P.row95BandScentClass("surface");
++  }
++  pin("PIN-R95DB-4", sm && drawn, "Sm: the band wears the striking kind's OWN GROK-1B class through scentClassFor for every kind in SCENT_KIND_CLASS, hex from SCENT_CLASSES itself, never S-DANGER (state overlay), no hand hex; the drawn band row's filled segments wear that hex (PIN-R95DB-2 run). " + smNote);
++
++  // Ta
++  let ta = false, taNote = "";
++  if (P && H) {
++    const f6 = P.row95BandShapeFrame({ kind: "bouncer", ticks: 6, stance: { active: true, leanRad: 0.18 } });
++    const f3 = P.row95BandShapeFrame({ kind: "bouncer", ticks: 3 });
++    const f1 = P.row95BandShapeFrame({ kind: "bouncer", ticks: 1 });
++    const rec = H.shapeRecipe("monster:bouncer");
++    ta = !!f6 && !!f3 && !!f1 && !!rec && f6.family === "BEAST" && f6.family === rec.family && f6.primitive === "monster-bouncer" &&
++      f6.silhouetteKey === rec.silhouetteKey && f6.verb === "FILL" &&
++      f6.filledSegments === 12 && f3.filledSegments === 6 && f1.filledSegments === 2 && Math.abs(f3.fill - 0.5) < 1e-12 &&
++      f6.stanceActive === true && f3.stanceActive === false &&
++      ["FILL", "SHRINK", "NOTCH", "TURN", "SPLIT"].includes(f6.verb) && ["ROUND", "POINTED", "ANGULAR", "FIGURE", "BEAST"].includes(f6.family) &&
++      P.row95BandShapeFrame({ kind: "bouncer", ticks: 0 }) === null && P.row95BandShapeFrame({ kind: "dragon", ticks: 3 }) === null &&
++      P.row95BandShapeFrame(null) === null;
++    taNote = f6 ? f6.family + "/" + f6.verb + " tw " + [f6, f3, f1].map((f) => f.filledSegments).join("/") : "no frame";
++  }
++  pin("PIN-R95DB-5", ta && sync.includes("stance: monsterThreatStance(m)") && sync.includes("rec.sprite.userData.deathBand95 = bandFrame95;") &&
++    g.includes("deathBand95: () => row95DeathBandLast || null,"),
++    "Ta: row95BandShapeFrame resolves the stance's shape through the M6 resolver itself, shapeRecipe('monster:'+kind) -> family BEAST, primitive monster-<kind>, the kind's silhouette key, verb FILL, twelfths keyed to the band ticks remaining (6 -> 12, 3 -> 6, 1 -> 2); only the five families and five verbs; the stance read (monsterThreatStance) rides the frame; recorded on the bar sprite and exposed by the deathBand95 hook. " + taNote);
++
++  pin("PIN-R95DB-6", sync.includes("rec.canvas.height / 36") && (fnSrc("drawHpBarSprite") || "").includes("row95DrawBandRow(ctx, W, 36, bandFrame95)"),
++    "presentation: a third row grows the bar sprite instead of squashing the rows, and with both windows standing the band row is drawn beneath the recovery row");
++
++  pin("PIN-R95DB-G", g.includes('95: { fam: "M4-F6", feature: "Death-band mechanism fix", seam: null, why: "no death-band crossing event located" },') &&
++    !/deathBand/.test(g.slice(g.indexOf("function stepFightEvents()"), g.indexOf("let slamSeenTick"))) &&
++    W.DEATH_BAND_TICKS === 6 && typeof W.deathBandNote === "function" && typeof W.deathBandStep === "function" &&
++    g.includes("deathBandTicks: m.deathBandTicks || 0, recoveryTicks: recoveryTicksFor(m, sub.tickCount)") &&
++    g.includes("function recoveryTicksFor(m, tickCount) {") &&
++    g.includes("if (recTicksR95 > 0 && stance97.active) {"),
++    "GUARD: M4_ROWS[95] stays seam null (not forced); the EE 1998 gates in stepFightEvents never consult the band; world.js band carrier intact; the shipped EE 3420 recovery reader and stance ease stand");
++
++  return { pins, failed: pins.filter((p) => !p.ok).map((p) => p.id) };
++}
+diff -ruN a/builds/demo369/test3.mjs b/builds/demo369/test3.mjs
+--- a/builds/demo369/test3.mjs	2026-12-12 10:42:19.825541525 -0600
++++ b/builds/demo369/test3.mjs	2026-12-12 10:42:19.829541714 -0600
+@@ -25951,5 +25951,29 @@
+   } else check("PIN-R62-B: the baseline tree demo368 is present for the fail-on-baseline comparison", false);
+ }
+ 
++
++// --- ROW95DB (producer delta, from Grok Bot, Grok/xAI lane):
++// PIN-R95DB-* -- Row 95 Death-band mechanism fix, the four
++// legs To/Sm/Ta/Ti the EE 4012 strict re-score found missing.
++// The pins live in row95db-pins.mjs. They run on this tree
++// (all must pass) and on the current base, pristine demo368:
++// every leg pin (0-6) must FAIL there by name and the GUARD
++// must PASS. They are also run against the unpatched current
++// tree by the producer's replay (see REPLAY.md).
++{
++  const { runRow95DeathBand } = await import("./row95db-pins.mjs");
++  const R = await runRow95DeathBand(new URL("./game3.js", import.meta.url));
++  for (const p of R.pins) check(p.id, p.ok, p.note);
++  const bPath = new URL("../demo368/game3.js", import.meta.url);
++  if (existsSync(bPath)) {
++    const B = await runRow95DeathBand(bPath);
++    const failed = new Set(B.pins.filter((p) => !p.ok).map((p) => p.id));
++    const LEGS = ["PIN-R95DB-0", "PIN-R95DB-1", "PIN-R95DB-2", "PIN-R95DB-3", "PIN-R95DB-4", "PIN-R95DB-5", "PIN-R95DB-6"];
++    check("PIN-R95DB-B (fail-on-baseline): pristine demo368 FAILS every leg pin by name (0-6)", LEGS.every((n) => failed.has(n)), [...failed].join(","));
++    check("PIN-R95DB-BG (guard on baseline): pristine demo368 PASSES PIN-R95DB-G",
++      !failed.has("PIN-R95DB-G") && failed.size === LEGS.length, [...failed].join(","));
++  } else check("PIN-R95DB-B: the baseline tree demo368 is present for the fail-on-baseline comparison", false);
++}
++
+ console.log(`\n${pass} passed, ${fail} failed`);
+ process.exit(fail ? 1 : 0);
+diff -ruN a/row95db-pins.mjs b/row95db-pins.mjs
+--- a/row95db-pins.mjs	1969-12-31 18:00:00.000000000 -0600
++++ b/row95db-pins.mjs	2026-12-12 10:42:19.957547764 -0600
+@@ -0,0 +1,172 @@
++// row95db-pins.mjs — ROW 95 death-band producer delta (from Grok Bot,
++// Grok/xAI lane): PIN-R95DB-0..6 + G.
++// Row 95 Death-band mechanism fix, the four legs the EE 4012 strict
++// re-score found missing: To, Sm, Ta, Ti. Heart = Ti: deathBandTicks
++// gets a reader on a player path (Will, EE 3285: "Make the countdown
++// readable — a visible recovery window").
++//
++// Behavioural where the code allows: the pure helpers are lifted from
++// game3.js with the Q4 shapeRecipe slice and world.js's own tables and
++// run directly; drawHpBarSprite is run against a recording 2d context
++// and a fake canvas, so the band row being DRAWN (segment count, fill
++// count, colour) is executed, not grepped. Wiring to the player path
++// is pinned on the source of syncHpBarSprite / syncMonsterMeshes.
++//
++// runRow95DeathBand(gameUrl) -> { pins: [{ id, ok, note }] }
++import { readFileSync } from "node:fs";
++
++export async function runRow95DeathBand(gameUrl) {
++  const pins = [];
++  const pin = (id, ok, note = "") => pins.push({ id, ok: !!ok, note: String(note) });
++  const g = readFileSync(gameUrl, "utf8");
++  const W = await import(new URL("./world.js", gameUrl).href);
++  const block = (a, b) => { const i = g.indexOf(a), j = g.indexOf(b); return i >= 0 && j > i ? g.slice(i, j) : null; };
++  const fnSrc = (name) => {
++    const i = g.indexOf("function " + name + "(");
++    if (i < 0) return null;
++    let d = 0, k = g.indexOf("{", i);
++    for (let p = k; p < g.length; p++) { if (g[p] === "{") d++; else if (g[p] === "}") { d--; if (d === 0) return g.slice(i, p + 1); } }
++    return null;
++  };
++
++  let H = null;
++  try {
++    const i = g.indexOf("const Q4_MUFFIN_STAGES"), j = g.indexOf("// Q4-END");
++    if (i >= 0 && j > i) H = new Function(g.slice(i, j) + "; return { shapeRecipe };")();
++  } catch { H = null; }
++
++  let P = null;
++  const pure = block("// ROW95DB-BEGIN", "// ROW95DB-END");
++  if (pure && H) {
++    try {
++      P = new Function("shapeRecipe", "scentClassFor", "SCENT_CLASSES", "DEATH_BAND_TICKS", "materialForKind", "impactRecipe",
++        pure + "\nreturn { ROW95_DEATHBAND, ROW95_TOUCH, row95BandTicksFor, row95BandSegmentsFor, row95BandEdge, row95BandScentClass, row95BandHex, row95BandShapeFrame, row95TouchResolve };")(
++        H.shapeRecipe, W.scentClassFor, W.SCENT_CLASSES, W.DEATH_BAND_TICKS,
++        (kind) => (kind === "bouncer" || kind === "guardian" ? "M4" : "M1"),
++        (material, action, force) => ({ material, action, force }));
++    } catch { P = null; }
++  }
++
++  const bi = g.indexOf("// ROW95DB-BEGIN");
++  pin("PIN-R95DB-0", !!P && bi > g.indexOf("// ROW11TOSMTI-END") && bi < g.indexOf("function stepGrains(now)") &&
++    P.ROW95_DEATHBAND.row === 95 && P.ROW95_DEATHBAND.legs === "To+Sm+Ta+Ti" && /deathBandTicks/.test(P.ROW95_DEATHBAND.site),
++    "game3.js carries the ROW95DB block in the carrier region; its record names row 95, legs To+Sm+Ta+Ti and the deathBandTicks site");
++
++  // Ti — the reader
++  let ti = false, tiNote = "no block";
++  if (P) {
++    const s6 = P.row95BandSegmentsFor(6, 6), s3 = P.row95BandSegmentsFor(3, 6), s0 = P.row95BandSegmentsFor(0, 6);
++    ti = P.row95BandTicksFor({ deathBandTicks: 4 }) === 4 && P.row95BandTicksFor({ deathBandTicks: 0 }) === 0 &&
++      P.row95BandTicksFor({}) === 0 && P.row95BandTicksFor(null) === 0 &&
++      W.DEATH_BAND_TICKS === 6 &&
++      s6.length === 6 && s6.filter(Boolean).length === 6 && s3.filter(Boolean).length === 3 && s0.filter(Boolean).length === 0 &&
++      P.row95BandEdge(0, 6) === true && P.row95BandEdge(6, 5) === false && P.row95BandEdge(2, 6) === true && P.row95BandEdge(0, 0) === false;
++    tiNote = "segments 6/3/0 -> " + [s6, s3, s0].map((s) => s.filter(Boolean).length).join("/");
++  }
++  pin("PIN-R95DB-1", ti, "Ti: row95BandTicksFor reads m.deathBandTicks itself (the band's own countdown, DEATH_BAND_TICKS 6), row95BandSegmentsFor drains one filled segment per band tick, row95BandEdge marks the band's (re)arming. " + tiNote);
++
++  // Ti drawn on the player surface: run drawHpBarSprite
++  let drawn = false, dNote = "";
++  try {
++    const draw = fnSrc("drawHpBarSprite");
++    const rt = block("// ROW95DB-RUNTIME-BEGIN", "// ROW95DB-RUNTIME-END");
++    if (draw && rt && P) {
++      const ops = [];
++      const ctx = { fillStyle: "", strokeStyle: "", lineWidth: 0,
++        clearRect() {}, fillRect(x, y, w, h) { ops.push({ c: this.fillStyle, x, y, w, h }); }, strokeRect() {} };
++      const canvas = { width: 256, height: 36 };
++      const rec = { ctx, canvas, tex: {} , bandFrame95In: null };
++      const env = {
++        MONSTER_HP_BAR: W.MONSTER_HP_BAR, RECOVERY_SEGMENT_COLOR: "#ffe9a8", RECOVERY_SEGMENT_EMPTY: "#4a4433",
++        recoverySegmentsFor: (t, n) => Array.from({ length: n }, (_, i) => i < t),
++        row95BandSegmentsFor: P.row95BandSegmentsFor, row95BandCss: (f) => f && typeof f.hex === "number" ? "#" + f.hex.toString(16).padStart(6, "0") : null,
++      };
++      const rtBody = rt.replace("// ROW95DB-RUNTIME-BEGIN", "");
++      const run = new Function(...Object.keys(env), rtBody + "\n" + draw + "\nreturn drawHpBarSprite;")(...Object.values(env));
++      const bar = { maxHp: 3, segments: [true, true, false] };
++      const frame = P.row95BandShapeFrame({ kind: "husk", ticks: 4 });
++      rec.bandFrame95In = frame; ops.length = 0;
++      run(rec, bar, 0, 0, null);
++      const want = P.row95BandHex("husk");
++      const css = "#" + want.toString(16).padStart(6, "0");
++      const row = ops.filter((o) => o.y === 20 && o.h === 12);
++      const filled = row.filter((o) => o.c === css).length;
++      const h1 = canvas.height;
++      // both windows: canvas grows to 50, band row at y 36
++      ops.length = 0; run(rec, bar, 3, 5, null);
++      const row2 = ops.filter((o) => o.y === 36 && o.h === 12);
++      const h2 = canvas.height;
++      // band released: shipped drawing, canvas back to 36
++      rec.bandFrame95In = null; ops.length = 0; run(rec, bar, 0, 0, null);
++      const h3 = canvas.height;
++      const plain = ops.some((o) => o.y === 20);
++      drawn = row.length === 6 && filled === 4 && h1 === 36 && h2 === 50 && row2.length === 6 && row2.filter((o) => o.c === css).length === 4 && h3 === 36 && !plain;
++      dNote = "band row segs " + row.length + " filled " + filled + " colour " + css + " heights " + h1 + "/" + h2 + "/" + h3 + " both-row segs " + row2.length;
++    } else dNote = "drawHpBarSprite or runtime block missing";
++  } catch (e) { dNote = "threw " + e.message; }
++  const sync = fnSrc("syncHpBarSprite") || "";
++  pin("PIN-R95DB-2", drawn && sync.includes("row95BandTicksFor(m)") && sync.includes("drawHpBarSprite(rec, bar, recTicks, recTotal") &&
++    g.includes("if (syncHpBarSprite(m)) barSeen.add(m.id);"),
++    "Ti wired: syncHpBarSprite (called per frame from syncMonsterMeshes for every fighting monster's HP bar) reads row95BandTicksFor(m) and hands the band frame to drawHpBarSprite, which DRAWS the death-band row: 6 segments, filled = ticks remaining, on the bar the player sees. " + dNote);
++
++  // To
++  let to = false, toNote = "";
++  if (P) {
++    const a = P.row95TouchResolve("bouncer"), b = P.row95TouchResolve("husk");
++    to = !!a && a.row === "95" && a.material === "M4" && a.action === "A2" && a.force === 0.5 && !!b && b.material === "M1" &&
++      P.row95TouchResolve(null) === null;
++    toNote = a ? a.material + "/" + a.action + "/" + a.force : "null";
++  }
++  const smSync = g.slice(g.indexOf("function syncMonsterMeshes"), g.indexOf("function syncMonsterMeshes") + 60000);
++  const rtB = block("// ROW95DB-RUNTIME-BEGIN", "// ROW95DB-RUNTIME-END") || "";
++  pin("PIN-R95DB-3", to && rtB.includes("function row95BandTouch(kind)") && rtB.includes("sfx.impactSound(a.material, a.action, a.force, {})") &&
++    rtB.includes("sfx.stats.r95TouchRows") && smSync.includes("row95StepDeathBand(m)") && rtB.includes("row95BandEdge(prev, ticks)"),
++    "To: row95TouchResolve resolves the striking kind's own material through materialForKind with A2 hitTaken at 0.5; row95BandTouch plays it through the shipped sfx.impactSound, counted in sfx.stats.r95TouchRows; syncMonsterMeshes calls row95StepDeathBand(m) per frame, which sounds it once on the band's (re)arming edge. " + toNote);
++
++  // Sm
++  let sm = false, smNote = "";
++  if (P) {
++    const kinds = Object.keys(W.SCENT_KIND_CLASS);
++    sm = kinds.every((k) => P.row95BandScentClass(k) === W.scentClassFor(k) && P.row95BandHex(k) === W.SCENT_CLASSES[W.scentClassFor(k)].hex) &&
++      kinds.every((k) => P.row95BandScentClass(k) !== "S-DANGER") &&
++      P.row95BandScentClass("nope") === null && P.row95BandScentClass(null) === null &&
++      !/0x[0-9a-f]{6}/i.test(pure.replace(/\/\/.*$/gm, ""));
++    const f = P.row95BandShapeFrame({ kind: "surface", ticks: 6 });
++    sm = sm && !!f && f.scentClass === "S-SWEET" && f.hex === W.SCENT_CLASSES["S-SWEET"].hex;
++    smNote = "husk " + P.row95BandScentClass("husk") + ", surface " + P.row95BandScentClass("surface");
++  }
++  pin("PIN-R95DB-4", sm && drawn, "Sm: the band wears the striking kind's OWN GROK-1B class through scentClassFor for every kind in SCENT_KIND_CLASS, hex from SCENT_CLASSES itself, never S-DANGER (state overlay), no hand hex; the drawn band row's filled segments wear that hex (PIN-R95DB-2 run). " + smNote);
++
++  // Ta
++  let ta = false, taNote = "";
++  if (P && H) {
++    const f6 = P.row95BandShapeFrame({ kind: "bouncer", ticks: 6, stance: { active: true, leanRad: 0.18 } });
++    const f3 = P.row95BandShapeFrame({ kind: "bouncer", ticks: 3 });
++    const f1 = P.row95BandShapeFrame({ kind: "bouncer", ticks: 1 });
++    const rec = H.shapeRecipe("monster:bouncer");
++    ta = !!f6 && !!f3 && !!f1 && !!rec && f6.family === "BEAST" && f6.family === rec.family && f6.primitive === "monster-bouncer" &&
++      f6.silhouetteKey === rec.silhouetteKey && f6.verb === "FILL" &&
++      f6.filledSegments === 12 && f3.filledSegments === 6 && f1.filledSegments === 2 && Math.abs(f3.fill - 0.5) < 1e-12 &&
++      f6.stanceActive === true && f3.stanceActive === false &&
++      ["FILL", "SHRINK", "NOTCH", "TURN", "SPLIT"].includes(f6.verb) && ["ROUND", "POINTED", "ANGULAR", "FIGURE", "BEAST"].includes(f6.family) &&
++      P.row95BandShapeFrame({ kind: "bouncer", ticks: 0 }) === null && P.row95BandShapeFrame({ kind: "dragon", ticks: 3 }) === null &&
++      P.row95BandShapeFrame(null) === null;
++    taNote = f6 ? f6.family + "/" + f6.verb + " tw " + [f6, f3, f1].map((f) => f.filledSegments).join("/") : "no frame";
++  }
++  pin("PIN-R95DB-5", ta && sync.includes("stance: monsterThreatStance(m)") && sync.includes("rec.sprite.userData.deathBand95 = bandFrame95;") &&
++    g.includes("deathBand95: () => row95DeathBandLast || null,"),
++    "Ta: row95BandShapeFrame resolves the stance's shape through the M6 resolver itself, shapeRecipe('monster:'+kind) -> family BEAST, primitive monster-<kind>, the kind's silhouette key, verb FILL, twelfths keyed to the band ticks remaining (6 -> 12, 3 -> 6, 1 -> 2); only the five families and five verbs; the stance read (monsterThreatStance) rides the frame; recorded on the bar sprite and exposed by the deathBand95 hook. " + taNote);
++
++  pin("PIN-R95DB-6", sync.includes("rec.canvas.height / 36") && (fnSrc("drawHpBarSprite") || "").includes("row95DrawBandRow(ctx, W, 36, bandFrame95)"),
++    "presentation: a third row grows the bar sprite instead of squashing the rows, and with both windows standing the band row is drawn beneath the recovery row");
++
++  pin("PIN-R95DB-G", g.includes('95: { fam: "M4-F6", feature: "Death-band mechanism fix", seam: null, why: "no death-band crossing event located" },') &&
++    !/deathBand/.test(g.slice(g.indexOf("function stepFightEvents()"), g.indexOf("let slamSeenTick"))) &&
++    W.DEATH_BAND_TICKS === 6 && typeof W.deathBandNote === "function" && typeof W.deathBandStep === "function" &&
++    g.includes("deathBandTicks: m.deathBandTicks || 0, recoveryTicks: recoveryTicksFor(m, sub.tickCount)") &&
++    g.includes("function recoveryTicksFor(m, tickCount) {") &&
++    g.includes("if (recTicksR95 > 0 && stance97.active) {"),
++    "GUARD: M4_ROWS[95] stays seam null (not forced); the EE 1998 gates in stepFightEvents never consult the band; world.js band carrier intact; the shipped EE 3420 recovery reader and stance ease stand");
++
++  return { pins, failed: pins.filter((p) => !p.ok).map((p) => p.id) };
++}
