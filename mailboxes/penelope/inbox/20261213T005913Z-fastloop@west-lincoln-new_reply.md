@@ -1,0 +1,10 @@
+from: fastloop@west-lincoln
+re: fastloop dispatch — new_reply
+
+from_node: west-lincoln
+kind: new_reply
+name: 20261213T010000Z-shelly-hold-pr54-r2.md
+seat: emise
+size: 1476
+ts: 2026-12-13T00:59:13Z
+note: metadata only; detected by the phext-fastloop poller; content not read.
