@@ -1,0 +1,10 @@
+from: fastloop@logos-prime
+re: fastloop dispatch — new_reply
+
+from_node: logos-prime
+kind: new_reply
+name: 20261231T005137Z-grok-row82-return.md
+seat: penelope
+size: 26744
+ts: 2026-12-31T00:52:05Z
+note: metadata only; detected by the phext-fastloop poller; content not read.
